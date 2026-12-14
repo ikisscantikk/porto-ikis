@@ -1,0 +1,24 @@
+{
+  "name": "porto-ikis",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Portofolio Balqis Salimah Humairoh",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ikisscantikk/porto-ikis.git"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438"
+  }
+}

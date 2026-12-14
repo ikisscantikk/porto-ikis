@@ -8,14 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/src/main.css">
 </head>
 <body>
 
   <!-- NAVBAR -->
-  <header class="nav-wrap">
-    <nav class="nav" aria-label="Navigasi utama">
-      <a href="#home" class="nav-link active">Home</a>
+  <header class="pointer-events-none fixed inset-x-0 top-[18px] z-50 flex justify-center">
+    <nav class="pointer-events-auto flex gap-1 rounded-full border border-white/10 bg-[#0a101e]/70 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur-md" aria-label="Navigasi utama">
+      <a href="#home" class="nav-link" data-active>Home</a>
       <a href="#about" class="nav-link">About</a>
       <a href="#portfolio" class="nav-link">Portfolio</a>
       <a href="#contact" class="nav-link">Contact</a>
@@ -25,55 +25,55 @@
   <main>
 
     <!-- HOME -->
-    <section id="home" class="home">
-      <div class="home-glow" aria-hidden="true"></div>
-      <h1 class="welcome">Welcome<br>to my portfolio</h1>
-      <p class="home-sub">Balqis Salimah Humairoh &middot; Kearsipan dan Informasi Digital</p>
-      <a href="#about" class="scroll-hint">Scroll untuk mengenal saya</a>
+    <section id="home" class="relative grid min-h-svh place-content-center overflow-hidden bg-linear-to-b from-[#0a1a3a] via-[#060d1f] via-55% to-ink px-6 pt-30 pb-20 text-center">
+      <div class="absolute inset-x-[-10%] -bottom-[35%] h-[70%] bg-[radial-gradient(ellipse_at_30%_100%,rgba(59,130,246,0.55),transparent_60%),radial-gradient(ellipse_at_75%_100%,rgba(236,72,153,0.28),transparent_60%)] blur-[30px]" aria-hidden="true"></div>
+      <h1 class="relative animate-rise text-[clamp(2.6rem,9vw,6.5rem)] leading-[1.02] font-extrabold tracking-[-0.03em] text-white uppercase">Welcome<br>to my portfolio</h1>
+      <p class="relative mt-[22px] font-medium text-[#b9c6e0]">Balqis Salimah Humairoh &middot; Kearsipan dan Informasi Digital</p>
+      <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-[0.82rem] text-[#9fb0d0] no-underline">Scroll untuk mengenal saya</a>
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="about">
-      <h2 class="section-title">About Me</h2>
+    <section id="about" class="about-pattern bg-ink px-6 pt-[110px] pb-[100px]">
+      <h2 class="section-title text-white">About Me</h2>
 
-      <div class="hero">
-        <div class="hero-text">
-          <p class="hi">Hi, I'm</p>
-          <h3 class="name">Balqis Salimah<br>Humairoh</h3>
-          <a href="CV_Balqis_Salimah_Universitas_Airlangga.pdf" class="btn btn-primary" target="_blank" rel="noopener">Lihat CV</a>
+      <div class="mx-auto grid max-w-[1100px] items-center gap-7 max-lg:justify-items-center max-lg:text-center lg:grid-cols-[1fr_minmax(240px,340px)_1fr] lg:gap-8">
+        <div>
+          <p class="text-[clamp(2rem,4.4vw,3rem)] font-extrabold text-brand-soft">Hi, I'm</p>
+          <h3 class="mb-6 text-[clamp(2rem,4.4vw,3rem)] leading-[1.08] font-extrabold tracking-tight text-white">Balqis Salimah<br>Humairoh</h3>
+          <a href="files/CV_Balqis_Salimah_Universitas_Airlangga.pdf" class="btn" target="_blank" rel="noopener">Lihat CV</a>
         </div>
 
-        <figure class="hero-photo" id="hero-photo">
-          <img class="photo-base" src="foto-nobg.png" alt="Foto Balqis Salimah Humairoh memakai almamater Universitas Airlangga">
-          <img class="photo-reveal" src="foto-blazer-nobg.png" alt="" aria-hidden="true">
+        <figure class="hero-photo relative cursor-pointer rounded-[28px] max-lg:-order-1 max-lg:w-[min(300px,78%)]" id="hero-photo">
+          <img class="aspect-3/4 w-full rounded-[28px] object-cover object-[center_22%]" src="images/foto-almamater.png" alt="Foto Balqis Salimah Humairoh memakai almamater Universitas Airlangga">
+          <img class="photo-reveal pointer-events-none absolute inset-0 aspect-3/4 w-full rounded-[28px] object-cover object-[center_22%]" src="images/foto-blazer.png" alt="" aria-hidden="true">
         </figure>
 
-        <div class="hero-desc">
-          <p>
+        <div>
+          <p class="mb-6 max-w-[34ch] text-[0.98rem] text-[#cdd6e6] max-lg:mx-auto">
             Mahasiswa D4 Kearsipan dan Informasi Digital Universitas Airlangga.
             Berpengalaman dalam manajemen arsip digital, tata naskah dinas, dan administrasi instansi
             melalui magang di Bank Jatim Syariah dan Dinas Perpustakaan dan Kearsipan Kota Surabaya.
             Aktif memimpin organisasi dan kepanitiaan tingkat kampus hingga nasional.
           </p>
-          <a href="#portfolio" class="btn btn-primary">Lihat Portofolio</a>
+          <a href="#portfolio" class="btn">Lihat Portofolio</a>
         </div>
       </div>
 
-      <div class="timeline-grid">
+      <div class="mx-auto mt-[110px] grid max-w-[1000px] gap-11 md:grid-cols-2 md:gap-14">
         <!-- Education -->
-        <div class="timeline-col">
+        <div>
           <h3 class="col-title">Education</h3>
           <ol class="timeline">
             <li class="t-item">
               <span class="t-dot">1</span>
-              <div class="t-body">
-                <div class="t-head">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-baseline justify-between gap-3 text-sm">
                   <strong>Universitas Airlangga</strong>
-                  <span class="t-date">Agu 2024 &ndash; Sekarang</span>
+                  <span class="text-xs whitespace-nowrap text-muted">Agu 2024 &ndash; Sekarang</span>
                 </div>
-                <h4>D4 Kearsipan dan Informasi Digital</h4>
-                <p class="t-meta">Fakultas Vokasi <span class="chip">IPK 3.62 / 4.00</span></p>
-                <p class="t-desc">
+                <h4 class="my-1 text-[1.05rem] font-extrabold text-white">D4 Kearsipan dan Informasi Digital</h4>
+                <p class="mb-1.5 text-[0.8rem] text-muted">Fakultas Vokasi <span class="chip">IPK 3.62 / 4.00</span></p>
+                <p class="mt-1.5 text-[0.86rem] text-[#aab5ca]">
                   Mata kuliah relevan: Tata Naskah Dinas, Pengelolaan Arsip Dinamis, Pemberkasan Arsip,
                   Arsip Digital, Manajemen Lembaga Informasi, dan Manajemen Aset Digital.
                 </p>
@@ -81,31 +81,31 @@
             </li>
             <li class="t-item">
               <span class="t-dot">2</span>
-              <div class="t-body">
-                <div class="t-head">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-baseline justify-between gap-3 text-sm">
                   <strong>MAN Kota Surabaya</strong>
-                  <span class="t-date">Jul 2021 &ndash; Mei 2024</span>
+                  <span class="text-xs whitespace-nowrap text-muted">Jul 2021 &ndash; Mei 2024</span>
                 </div>
-                <h4>Madrasah Aliyah Negeri</h4>
-                <p class="t-meta">Surabaya <span class="chip">SMA sederajat</span></p>
+                <h4 class="my-1 text-[1.05rem] font-extrabold text-white">Madrasah Aliyah Negeri</h4>
+                <p class="mb-1.5 text-[0.8rem] text-muted">Surabaya <span class="chip">SMA sederajat</span></p>
               </div>
             </li>
           </ol>
         </div>
 
         <!-- Experience -->
-        <div class="timeline-col">
+        <div>
           <h3 class="col-title">Experience</h3>
           <ol class="timeline">
             <li class="t-item">
               <span class="t-dot">1</span>
-              <div class="t-body">
-                <div class="t-head">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-baseline justify-between gap-3 text-sm">
                   <strong>Bank Jatim Syariah</strong>
-                  <span class="t-date">2026</span>
+                  <span class="text-xs whitespace-nowrap text-muted">2026</span>
                 </div>
-                <h4>Internship</h4>
-                <p class="t-desc">
+                <h4 class="my-1 text-[1.05rem] font-extrabold text-white">Internship</h4>
+                <p class="mt-1.5 text-[0.86rem] text-[#aab5ca]">
                   Mengelola, menata, dan mendigitalisasi dokumen administratif nasabah dan operasional
                   secara sistematis. Mendukung pembaruan database untuk efisiensi temu kembali informasi
                   sesuai prosedur kepatuhan bank syariah.
@@ -114,13 +114,13 @@
             </li>
             <li class="t-item">
               <span class="t-dot">2</span>
-              <div class="t-body">
-                <div class="t-head">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-baseline justify-between gap-3 text-sm">
                   <strong>Dinas Perpustakaan dan Kearsipan Kota Surabaya</strong>
-                  <span class="t-date">2025</span>
+                  <span class="text-xs whitespace-nowrap text-muted">2025</span>
                 </div>
-                <h4>Internship</h4>
-                <p class="t-desc">
+                <h4 class="my-1 text-[1.05rem] font-extrabold text-white">Internship</h4>
+                <p class="mt-1.5 text-[0.86rem] text-[#aab5ca]">
                   Melakukan klasifikasi, pemberkasan, dan digitalisasi (alih media) arsip dinamis serta
                   statis sesuai pedoman retensi.
                 </p>
@@ -131,138 +131,136 @@
       </div>
 
       <!-- Skills -->
-      <div class="skills">
-        <div class="skill-box">
+      <div class="mx-auto mt-[30px] grid max-w-[1000px] gap-11 md:grid-cols-2 md:gap-14">
+        <div>
           <h3 class="col-title">Hard Skill</h3>
-          <ul class="tags">
-            <li>Microsoft Office</li>
-            <li>Google Workspace</li>
-            <li>Canva</li>
-            <li>CapCut</li>
-            <li>Administrasi Keuangan</li>
-            <li>VS Code</li>
+          <ul class="flex flex-wrap gap-2.5">
+            <li class="tag">Microsoft Office</li>
+            <li class="tag">Google Workspace</li>
+            <li class="tag">Canva</li>
+            <li class="tag">CapCut</li>
+            <li class="tag">Administrasi Keuangan</li>
+            <li class="tag">VS Code</li>
           </ul>
         </div>
-        <div class="skill-box">
+        <div>
           <h3 class="col-title">Soft Skill</h3>
-          <ul class="tags">
-            <li>Leadership</li>
-            <li>Public Speaking</li>
-            <li>Critical Thinking</li>
-            <li>Manajemen Waktu</li>
-            <li>Teamwork</li>
+          <ul class="flex flex-wrap gap-2.5">
+            <li class="tag">Leadership</li>
+            <li class="tag">Public Speaking</li>
+            <li class="tag">Critical Thinking</li>
+            <li class="tag">Manajemen Waktu</li>
+            <li class="tag">Teamwork</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- PORTFOLIO -->
-    <section id="portfolio" class="portfolio">
-      <h2 class="section-title dark">Portfolio</h2>
+    <section id="portfolio" class="bg-paper px-6 pt-[110px] text-card-ink">
+      <h2 class="section-title">Portfolio</h2>
 
-      <!-- Folders -->
-      <div class="folders">
-        <button class="folder" data-tab="organisasi" type="button">
-          <span class="folder-back"></span>
-          <span class="folder-docs" aria-hidden="true">
+      <!-- Folder: klik untuk membuka halaman portfolio.html dengan tab yang sesuai -->
+      <div class="mx-auto mb-14 grid max-w-[820px] grid-cols-3 gap-3 sm:gap-7">
+        <a href="portfolio.html?tab=organisasi" class="folder relative block h-[150px] transition-transform duration-250 hover:-translate-y-1.5 sm:h-[190px]">
+          <span class="folder-back absolute inset-0 rounded-[14px] bg-linear-to-b from-[#2a3142] to-[#151a26]"></span>
+          <span class="folder-docs pointer-events-none absolute inset-[14px_16px_24px] z-2" aria-hidden="true">
             <img src="sertifikat/vokspreneur.jpg" alt="">
             <img src="sertifikat/skora-sekolah-rakyat.jpg" alt="">
             <img src="sertifikat/sambang-desa.jpg" alt="">
           </span>
-          <span class="folder-front">
-            <span class="folder-count">4</span>
-            <span class="folder-label">Organisasi</span>
+          <span class="absolute inset-x-0 bottom-0 z-3 flex h-[72%] flex-col justify-end rounded-[14px] border-t border-white/18 bg-linear-to-b from-[#3c4458]/92 to-[#121621]/97 p-3 text-left text-white shadow-[0_14px_28px_rgba(15,23,42,0.28)] sm:p-[18px]">
+            <span class="text-[1.3rem] leading-none font-extrabold sm:text-[1.6rem]">4</span>
+            <span class="mt-1 text-[0.74rem] font-semibold text-[#c4cde0] sm:text-[0.85rem]">Organisasi</span>
           </span>
-        </button>
-        <button class="folder" data-tab="kepanitiaan" type="button">
-          <span class="folder-back"></span>
-          <span class="folder-docs" aria-hidden="true">
+        </a>
+        <a href="portfolio.html?tab=kepanitiaan" class="folder relative block h-[150px] transition-transform duration-250 hover:-translate-y-1.5 sm:h-[190px]">
+          <span class="folder-back absolute inset-0 rounded-[14px] bg-linear-to-b from-[#2a3142] to-[#151a26]"></span>
+          <span class="folder-docs pointer-events-none absolute inset-[14px_16px_24px] z-2" aria-hidden="true">
             <img src="sertifikat/vokspreneur.jpg" alt="">
             <img src="sertifikat/skora-sekolah-rakyat.jpg" alt="">
             <img src="sertifikat/sambang-desa.jpg" alt="">
           </span>
-          <span class="folder-front">
-            <span class="folder-count">7</span>
-            <span class="folder-label">Kepanitiaan</span>
+          <span class="absolute inset-x-0 bottom-0 z-3 flex h-[72%] flex-col justify-end rounded-[14px] border-t border-white/18 bg-linear-to-b from-[#3c4458]/92 to-[#121621]/97 p-3 text-left text-white shadow-[0_14px_28px_rgba(15,23,42,0.28)] sm:p-[18px]">
+            <span class="text-[1.3rem] leading-none font-extrabold sm:text-[1.6rem]">7</span>
+            <span class="mt-1 text-[0.74rem] font-semibold text-[#c4cde0] sm:text-[0.85rem]">Kepanitiaan</span>
           </span>
-        </button>
-        <button class="folder" data-tab="pencapaian" type="button">
-          <span class="folder-back"></span>
-          <span class="folder-docs" aria-hidden="true">
+        </a>
+        <a href="portfolio.html?tab=pencapaian" class="folder relative block h-[150px] transition-transform duration-250 hover:-translate-y-1.5 sm:h-[190px]">
+          <span class="folder-back absolute inset-0 rounded-[14px] bg-linear-to-b from-[#2a3142] to-[#151a26]"></span>
+          <span class="folder-docs pointer-events-none absolute inset-[14px_16px_24px] z-2" aria-hidden="true">
             <img src="sertifikat/ojk-finalis.jpg" alt="">
             <img src="sertifikat/anri-sikn.jpg" alt="">
             <img src="sertifikat/bank-jatim-syariah.jpg" alt="">
           </span>
-          <span class="folder-front">
-            <span class="folder-count">10</span>
-            <span class="folder-label">Pencapaian</span>
+          <span class="absolute inset-x-0 bottom-0 z-3 flex h-[72%] flex-col justify-end rounded-[14px] border-t border-white/18 bg-linear-to-b from-[#3c4458]/92 to-[#121621]/97 p-3 text-left text-white shadow-[0_14px_28px_rgba(15,23,42,0.28)] sm:p-[18px]">
+            <span class="text-[1.3rem] leading-none font-extrabold sm:text-[1.6rem]">10</span>
+            <span class="mt-1 text-[0.74rem] font-semibold text-[#c4cde0] sm:text-[0.85rem]">Pencapaian</span>
           </span>
-        </button>
+        </a>
       </div>
 
       <!-- Zoom-in PORTFOLIO pada huruf R saat scroll -->
-      <div class="portfolio-zoom-stage" id="portfolio-zoom-stage" aria-hidden="true">
-        <div class="portfolio-zoom-sticky">
-          <div class="portfolio-zoom-word" id="portfolio-zoom-word">PO<span class="zoom-r">R</span>TFOLIO</div>
+      <div class="relative -mx-6 h-screen bg-[#0b0f19] transition-colors duration-1100 data-white:bg-slate-50" id="zoom-stage" aria-hidden="true">
+        <div class="pointer-events-none sticky top-0 flex h-screen items-center justify-center overflow-hidden">
+          <div class="zoom-word text-[clamp(4rem,13vw,11rem)] leading-none font-extrabold tracking-[0.03em] text-white select-none" id="zoom-word">PORTFOLIO</div>
         </div>
       </div>
-
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="contact">
-      <h2 class="section-title dark">Contact</h2>
+    <section id="contact" class="bg-paper px-6 pt-10 pb-[110px] text-card-ink">
+      <h2 class="section-title">Contact</h2>
 
-      <div class="contact-grid">
+      <div class="mx-auto grid max-w-[980px] items-start gap-6 md:grid-cols-[1.3fr_1fr]">
         <div class="contact-card">
-          <h3 class="contact-title">Hubungi</h3>
-          <p class="contact-lead">Ada yang mau didiskusikan? Langsung kirim pesan saja.</p>
+          <h3 class="mb-1.5 text-2xl font-extrabold text-brand">Hubungi</h3>
+          <p class="mb-[22px] text-sm text-card-muted">Ada yang mau didiskusikan? Langsung kirim pesan saja.</p>
 
           <form id="contact-form" novalidate>
             <label class="field">
               <span>Nama</span>
-              <input type="text" name="nama" placeholder="Nama Anda" required>
+              <input type="text" name="nama" placeholder="Nama Anda" autocomplete="name" required>
             </label>
             <label class="field">
               <span>Email</span>
-              <input type="email" name="email" placeholder="Email Anda" required>
+              <input type="email" name="email" placeholder="Email Anda" autocomplete="email" required>
             </label>
             <label class="field">
               <span>Pesan</span>
               <textarea name="pesan" rows="5" placeholder="Pesan Anda" required></textarea>
             </label>
-            <p class="form-note" id="form-note" role="status"></p>
-            <button type="submit" class="btn btn-primary btn-block">Kirim lewat email</button>
+            <p class="mb-3 min-h-[1.3em] text-[0.84rem] font-semibold text-red-700 data-ok:text-green-700" id="form-note" role="status"></p>
+            <button type="submit" class="btn block w-full text-center">Kirim lewat email</button>
           </form>
         </div>
 
-        <aside class="contact-card find">
-          <h3 class="contact-title">Find Me</h3>
-          <ul class="find-list">
+        <aside class="contact-card">
+          <h3 class="mb-[18px] text-2xl font-extrabold text-brand">Find Me</h3>
+          <ul class="mb-6 grid gap-4 text-[0.92rem] font-semibold break-words">
             <li>
-              <span class="find-label">Email</span>
-              <a href="mailto:balqis.salimah.humairoh-2024@vokasi.unair.ac.id">balqis.salimah.humairoh-2024@vokasi.unair.ac.id</a>
+              <span class="block text-[0.76rem] font-bold text-card-muted">Email</span>
+              <a class="text-brand no-underline hover:underline" href="mailto:balqis.salimah.humairoh-2024@vokasi.unair.ac.id">balqis.salimah.humairoh-2024@vokasi.unair.ac.id</a>
             </li>
             <li>
-              <span class="find-label">WhatsApp</span>
-              <a href="https://wa.me/6281703781307" target="_blank" rel="noopener">0817-0378-1307</a>
+              <span class="block text-[0.76rem] font-bold text-card-muted">WhatsApp</span>
+              <a class="text-brand no-underline hover:underline" href="https://wa.me/6281703781307" target="_blank" rel="noopener">0817-0378-1307</a>
             </li>
             <li>
-              <span class="find-label">Kampus</span>
+              <span class="block text-[0.76rem] font-bold text-card-muted">Kampus</span>
               <span>Universitas Airlangga, Surabaya</span>
             </li>
           </ul>
-          <a href="https://wa.me/6281703781307" class="btn btn-primary btn-block" target="_blank" rel="noopener">Chat via WhatsApp</a>
+          <a href="https://wa.me/6281703781307" class="btn block w-full text-center" target="_blank" rel="noopener">Chat via WhatsApp</a>
         </aside>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="bg-ink px-6 py-[26px] text-center text-[0.82rem] text-muted">
     <p>&copy; 2026 Balqis Salimah Humairoh. Universitas Airlangga.</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script type="module" src="/src/js/home.js"></script>
 </body>
 </html>
-

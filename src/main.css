@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Token desain
+   ============================================================ */
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --color-ink: #05080f;
+  --color-ink-2: #0b1220;
+  --color-muted: #8b97ad;
+  --color-paper: #f3f5f9;
+  --color-card-ink: #0f172a;
+  --color-card-muted: #5b6678;
+  --color-brand: #2563eb;
+  --color-brand-soft: #3b82f6;
+  --color-brand-dark: #1d4ed8;
+
+  --animate-rise: rise 0.9s ease-out both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* ============================================================
+   Dasar
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    @apply bg-ink font-sans leading-relaxed text-[#e8edf6] antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-brand-soft;
+  }
+}
+
+/* ============================================================
+   Komponen yang dipakai berulang
+   ============================================================ */
+@layer components {
+  .nav-link {
+    @apply rounded-full px-[18px] py-2 text-sm font-bold text-[#d5dcea] no-underline transition-colors
+      hover:text-white data-active:bg-brand data-active:text-white
+      max-sm:px-3 max-sm:text-xs;
+  }
+
+  .btn {
+    @apply inline-block cursor-pointer rounded-[10px] border-0 bg-brand px-[22px] py-[11px] text-sm font-bold
+      text-white no-underline transition hover:-translate-y-px hover:bg-brand-dark;
+  }
+
+  .section-title {
+    @apply mb-10 text-center text-[clamp(1.8rem,4vw,2.6rem)] font-extrabold tracking-tight;
+  }
+
+  .col-title {
+    @apply mb-[22px] text-lg font-extrabold text-white;
+  }
+
+  /* Timeline */
+  .timeline {
+    @apply relative before:absolute before:inset-y-3 before:left-[13px] before:w-px before:bg-white/12;
+  }
+  .t-item {
+    @apply relative flex gap-4 pb-7;
+  }
+  .t-dot {
+    @apply z-1 grid size-[27px] flex-none place-items-center rounded-full bg-[#1a2336] text-xs font-extrabold text-[#9fb0d0];
+  }
+  .t-item:first-child .t-dot {
+    @apply bg-white text-ink;
+  }
+  .chip {
+    @apply ml-1.5 inline-block rounded-full bg-brand-soft/18 px-[9px] py-px text-[0.72rem] font-bold text-[#9cc0ff];
+  }
+
+  .tag {
+    @apply rounded-full border border-white/12 bg-white/4 px-3.5 py-[7px] text-[0.84rem] font-semibold text-[#d5dcea];
+  }
+
+  /* Tab & carousel halaman portofolio */
+  .tab {
+    @apply cursor-pointer rounded-[10px] px-2 py-[11px] text-xs font-bold text-card-muted transition-colors
+      hover:bg-[#eef2fb] aria-selected:bg-brand aria-selected:text-white sm:text-sm;
+  }
+  .panel {
+    @apply no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-1 pt-2 pb-5;
+  }
+  .carousel-btn {
+    @apply absolute top-1/2 z-10 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-brand
+      text-[1.35rem] font-bold text-white shadow-[0_8px_20px_rgba(37,99,235,0.35)] transition
+      hover:scale-108 hover:bg-brand-dark;
+  }
+
+  /* Kartu portofolio */
+  .card {
+    @apply min-w-[280px] flex-[0_0_calc((100%-48px)/3)] snap-start rounded-2xl border-t-4 border-brand bg-white
+      px-6 py-[26px] text-card-ink shadow-[0_10px_30px_rgba(15,23,42,0.08)];
+  }
+  .card.award {
+    @apply border-amber-500;
+  }
+  .card-img {
+    @apply mb-3.5 aspect-16/10 w-full rounded-xl border border-slate-200 object-cover;
+  }
+  .card-tag {
+    @apply mb-2 block text-[0.76rem] font-bold text-brand;
+  }
+  .card.award .card-tag {
+    @apply text-amber-700;
+  }
+  .card h4 {
+    @apply mb-2 text-[1.05rem] leading-snug font-extrabold;
+  }
+  .card p {
+    @apply text-[0.88rem] text-card-muted;
+  }
+
+  /* Form kontak */
+  .field {
+    @apply mb-4 block;
+  }
+  .field > span {
+    @apply mb-1.5 block text-[0.82rem] font-bold;
+  }
+  .field input,
+  .field textarea {
+    @apply w-full resize-y rounded-[10px] border border-[#dde3ee] bg-[#f6f8fc] px-3.5 py-3 text-[0.92rem] text-card-ink
+      focus:bg-white focus:outline-2 focus:outline-brand-soft;
+  }
+
+  .contact-card {
+    @apply rounded-[20px] bg-white px-7 py-[30px] shadow-[0_14px_40px_rgba(15,23,42,0.1)];
+  }
+}
+
+/* ============================================================
+   Efek khusus (terlalu rumit untuk utility class)
+   ============================================================ */
+
+/* Latar garis-garis pada seksi About */
+.about-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1.2'%3E%3Cpath d='M-20 120C80 60 160 170 260 110S440 40 620 120'/%3E%3Cpath d='M-20 160C70 110 170 210 270 150S440 90 620 160'/%3E%3Cpath d='M-20 200C60 160 180 250 280 190S440 140 620 200'/%3E%3Cpath d='M-20 380C100 320 170 450 290 390S470 330 620 400'/%3E%3Cpath d='M-20 420C90 370 180 490 300 430S470 380 620 440'/%3E%3Cpath d='M-20 460C90 420 190 530 310 470S470 430 620 480'/%3E%3Cpath d='M120 -10C170 80 90 160 150 250S60 400 120 610'/%3E%3Cpath d='M480 -10C430 90 520 170 470 270S540 420 490 610'/%3E%3C/svg%3E");
+  background-size: 600px 600px;
+}
+
+/* Foto profil: memudar ke bawah + "senter" yang menampilkan foto kedua */
+.hero-photo {
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+.hero-photo img {
+  filter: drop-shadow(0 0 36px rgb(37 99 235 / 0.35));
+}
+.hero-photo .photo-reveal {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  filter: drop-shadow(0 0 36px rgb(37 99 235 / 0.45)) brightness(1.06) contrast(1.06);
+  mask-image: radial-gradient(circle 145px at var(--mx, 50%) var(--my, 50%), #000 0%, #000 58%, transparent 100%);
+}
+.hero-photo:hover .photo-reveal,
+.hero-photo.is-hover .photo-reveal {
+  opacity: 1;
+}
+
+/* Folder: dokumen keluar saat di-hover */
+.folder-back::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -14px;
+  width: 42%;
+  height: 24px;
+  border-radius: 12px 12px 0 0;
+  background: #2a3142;
+}
+.folder-docs img {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 72%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #fff;
+  box-shadow: 0 10px 24px rgb(15 23 42 / 0.35);
+  opacity: 0;
+  transform: translate(-50%, 14px) scale(0.82);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+.folder:hover .folder-docs img,
+.folder:focus-visible .folder-docs img {
+  opacity: 1;
+}
+.folder:hover .folder-docs img:nth-child(1),
+.folder:focus-visible .folder-docs img:nth-child(1) {
+  transform: translate(-82%, -78px) rotate(-12deg) scale(0.96);
+}
+.folder:hover .folder-docs img:nth-child(2),
+.folder:focus-visible .folder-docs img:nth-child(2) {
+  z-index: 2;
+  transform: translate(-50%, -96px) scale(1.04);
+}
+.folder:hover .folder-docs img:nth-child(3),
+.folder:focus-visible .folder-docs img:nth-child(3) {
+  transform: translate(-18%, -74px) rotate(12deg) scale(0.96);
+}
+
+/* Zoom ke huruf R sebelum pindah ke halaman portofolio */
+.zoom-word {
+  transform-origin: 28% 50%;
+  transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.zoom-word.is-zoomed {
+  transform: scale(35);
+}
+
+/* Sembunyikan scrollbar carousel */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
