@@ -4,7 +4,7 @@
 const EMAIL = "balqis.salimah.humairoh-2024@vokasi.unair.ac.id";
 
 /* ---------- Hero: isi dinding gambar bergulir ----------
-   Daftar gambar ditulis dua kali supaya animasi bisa berputar tanpa putus. */
+   Animasi menggeser kolom tepat satu set lalu mengulang, jadi putarannya tidak terputus. */
 function initHeroWalls() {
   // Dinding disembunyikan di layar kecil: jangan unduh gambarnya sampai layar cukup lebar.
   const wide = window.matchMedia("(min-width: 768px)");
@@ -13,8 +13,11 @@ function initHeroWalls() {
     return;
   }
   document.querySelectorAll(".hero-col[data-images]:empty").forEach((col) => {
-    const files = col.dataset.images.split(",").map((f) => f.trim());
-    [...files, ...files].forEach((file) => {
+    let set = col.dataset.images.split(",").map((f) => f.trim());
+    // Satu set harus lebih tinggi dari layar agar tidak ada celah kosong saat berputar.
+    while (set.length < 10) set = [...set, ...set];
+    // Set ditulis dua kali: saat set pertama habis tergulir, set kedua tepat di posisi awal.
+    [...set, ...set].forEach((file) => {
       const img = document.createElement("img");
       img.src = `assets/sertifikat/${file}`;
       img.alt = "";

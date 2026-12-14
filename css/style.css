@@ -242,13 +242,18 @@
   }
   .hero-col {
     flex: 1;
+    /* Tinggi kolom = tinggi seluruh gambar (bukan setinggi dinding),
+       supaya geser -50% tepat satu set dan putarannya tidak meloncat. */
+    align-self: flex-start;
     display: flex;
     flex-direction: column;
     gap: 14px;
-    animation: hero-roll 40s linear infinite;
+    animation: hero-roll 80s linear infinite;
+    will-change: transform;
   }
-  .hero-col-reverse { animation-direction: reverse; animation-duration: 48s; }
+  .hero-col-reverse { animation-direction: reverse; animation-duration: 96s; }
   .hero-col img {
+    flex: none;
     width: 100%;
     border-radius: 12px;
     object-fit: cover;
