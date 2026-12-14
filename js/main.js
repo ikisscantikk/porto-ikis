@@ -49,47 +49,58 @@ function initNavSpy() {
   sections.forEach((s) => observer.observe(s));
 }
 
-/* ---------- Zoom "PORTFOLIO" lalu pindah ke portfolio.html ---------- */
-function initPortfolioZoom() {
-  const stage = document.getElementById("zoom-stage");
-  const word = document.getElementById("zoom-word");
-  if (!stage || !word) return;
+/* ---------- Scroll melewati bagian Portfolio = pindah ke portfolio.html ---------- */
+function initPortfolioScrollTrigger() {
+  const trigger = document.getElementById("portfolio-trigger");
+  if (!trigger) return;
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let timers = [];
-  let triggered = false;
+  let lastY = window.scrollY;
+  let suppressed = false;
+  let done = false;
 
-  const reset = () => {
-    timers.forEach(clearTimeout);
-    timers = [];
-    triggered = false;
-    word.classList.remove("is-zoomed");
-    stage.classList.remove("is-white");
+  // Jangan pindah halaman saat sedang menggulir otomatis karena klik link menu (#about, #contact, ...).
+  document.querySelectorAll('a[href^="#"]').forEach((a) =>
+    a.addEventListener("click", () => {
+      suppressed = true;
+      setTimeout(() => {
+        suppressed = false;
+        lastY = window.scrollY;
+      }, 1200);
+    }),
+  );
+
+  const check = () => {
+    const y = window.scrollY;
+    const scrollingDown = y > lastY;
+    lastY = y;
+    if (done || suppressed || !scrollingDown) return;
+    if (trigger.getBoundingClientRect().bottom <= window.innerHeight) {
+      done = true;
+      window.location.href = trigger.getAttribute("href");
+    }
   };
 
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting && !triggered) {
-        triggered = true;
-        if (reduceMotion) {
-          window.location.href = "portfolio.html";
-          return;
-        }
-        timers = [
-          setTimeout(() => word.classList.add("is-zoomed"), 450),
-          setTimeout(() => stage.classList.add("is-white"), 1000),
-          setTimeout(() => (window.location.href = "portfolio.html"), 1650),
-        ];
-      } else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
-        reset(); // menggulir kembali ke atas sebelum pindah halaman
-      }
+  let ticking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        check();
+        ticking = false;
+      });
     },
-    { threshold: 0.85 },
+    { passive: true },
   );
-  observer.observe(stage);
 
-  // Kembali lewat tombol Back: halaman dipulihkan dari cache, jadi reset animasinya.
-  window.addEventListener("pageshow", (e) => e.persisted && reset());
+  // Kembali lewat tombol Back: halaman dipulihkan dari cache, jadi aktifkan lagi.
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) {
+      done = false;
+      lastY = window.scrollY;
+    }
+  });
 }
 
 /* ---------- Form kontak: buka aplikasi email dengan pesan terisi ---------- */
@@ -223,7 +234,7 @@ function renderPdfThumbnails() {
 
 initHeroPhoto();
 initNavSpy();
-initPortfolioZoom();
+initPortfolioScrollTrigger();
 initContactForm();
 initTabs();
 initCarousel();
