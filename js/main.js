@@ -1,5 +1,4 @@
-// Script untuk index.html dan portfolio.html.
-// Setiap fitur hanya berjalan jika elemennya ada di halaman.
+// Semua interaksi halaman portofolio.
 
 const EMAIL = "balqis.salimah.humairoh-2024@vokasi.unair.ac.id";
 
@@ -49,7 +48,9 @@ function initNavSpy() {
   sections.forEach((s) => observer.observe(s));
 }
 
-/* ---------- Zoom "PORTFOLIO" mengikuti scroll, lalu pindah ke portfolio.html ---------- */
+/* ---------- Zoom "PORTFOLIO" mengikuti scroll ----------
+   Teks membesar sesuai posisi scroll di dalam #zoom-stage sampai menutupi layar,
+   lalu bagian daftar portofolio di bawahnya muncul. Scroll ke atas membalik zoom. */
 function initPortfolioZoom() {
   const stage = document.getElementById("zoom-stage");
   const word = document.getElementById("zoom-word");
@@ -57,40 +58,15 @@ function initPortfolioZoom() {
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const MAX_SCALE = 60;
-  let lastY = window.scrollY;
-  let suppressed = false;
-  let done = false;
-
-  // Scroll otomatis karena klik link menu (#about, #contact, ...) tidak boleh memicu pindah halaman.
-  document.querySelectorAll('a[href^="#"]').forEach((a) =>
-    a.addEventListener("click", () => {
-      suppressed = true;
-      setTimeout(() => {
-        suppressed = false;
-        lastY = window.scrollY;
-      }, 1200);
-    }),
-  );
 
   const update = () => {
-    const rect = stage.getBoundingClientRect();
     const distance = stage.offsetHeight - window.innerHeight;
     // p = 0 saat stage baru menempel di atas layar, 1 saat sampai ujung stage.
-    const p = Math.min(1, Math.max(0, -rect.top / distance));
-
+    const p = Math.min(1, Math.max(0, -stage.getBoundingClientRect().top / distance));
     // Pelan di awal, makin cepat di akhir (kurva kubik).
     const scale = reduceMotion ? 1 : 1 + Math.pow(p, 3) * MAX_SCALE;
     stage.style.setProperty("--p", p.toFixed(4));
     word.style.setProperty("--scale", scale.toFixed(3));
-
-    const y = window.scrollY;
-    const scrollingDown = y > lastY;
-    lastY = y;
-
-    if (p >= 0.98 && scrollingDown && !suppressed && !done) {
-      done = true;
-      window.location.href = stage.dataset.href;
-    }
   };
 
   let ticking = false;
@@ -103,27 +79,8 @@ function initPortfolioZoom() {
     });
   };
 
-  // Mundurkan sedikit dari ujung zoom agar layar tidak tertutup putih
-  // (mis. setelah kembali dengan tombol Back) dan zoom bisa diulang.
-  const rewind = () => {
-    done = false;
-    const stageTop = stage.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: stageTop - window.innerHeight * 0.5, behavior: "instant" });
-    lastY = window.scrollY;
-    update();
-  };
-  const isNearEnd = () => {
-    const rect = stage.getBoundingClientRect();
-    // Masih di dalam stage (bukan sudah lewat ke Contact) dan zoom sudah lebih dari separuh.
-    return rect.bottom > window.innerHeight * 0.5 && -rect.top / (stage.offsetHeight - window.innerHeight) > 0.5;
-  };
-
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
-  window.addEventListener("pageshow", () => {
-    if (isNearEnd()) rewind();
-    else update();
-  });
   update();
 }
 
@@ -156,7 +113,7 @@ function initContactForm() {
   });
 }
 
-/* ---------- Tab kategori (bisa dipilih lewat ?tab=nama) ---------- */
+/* ---------- Tab kategori portofolio ---------- */
 function initTabs() {
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   if (!tabs.length) return;
@@ -181,8 +138,12 @@ function initTabs() {
     });
   });
 
-  const fromUrl = new URLSearchParams(window.location.search).get("tab");
-  show((tabs.find((t) => t.dataset.tab === fromUrl) || tabs[0]).dataset.tab);
+  show(tabs[0].dataset.tab);
+
+  // Klik folder: pilih tab yang sesuai, lalu link-nya menggulir ke daftar (#karya).
+  document.querySelectorAll(".folder[data-tab]").forEach((folder) =>
+    folder.addEventListener("click", () => show(folder.dataset.tab)),
+  );
 }
 
 /* ---------- Tombol geser carousel ---------- */

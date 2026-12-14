@@ -1,6 +1,6 @@
 # Portofolio Balqis Salimah Humairoh
 
-Situs portofolio statis (2 halaman) dengan **Tailwind CSS v4 lewat CDN**.
+Situs portofolio statis satu halaman dengan **Tailwind CSS v4 lewat CDN**.
 Tidak perlu npm, build, atau instalasi apa pun.
 
 ## Menjalankan
@@ -14,10 +14,9 @@ Untuk online, upload seluruh folder apa adanya (GitHub Pages, Netlify, dll.).
 ## Struktur
 
 ```
-index.html        Halaman utama: Home, About, Portfolio (folder), Contact
-portfolio.html    Daftar organisasi, kepanitiaan, pencapaian (tab + carousel)
+index.html        Home, About, Portfolio (folder + zoom), daftar portofolio (tab + carousel), Contact
 css/style.css     Warna, class yang dipakai berulang (card, btn, tab, ...) & efek khusus
-js/main.js        Semua interaksi kedua halaman
+js/main.js        Semua interaksi (zoom saat scroll, tab, carousel, modal, form)
 assets/
   images/         Foto profil
   files/          CV (PDF)
@@ -29,7 +28,7 @@ Warna cukup diubah di bagian `:root` pada `css/style.css`.
 
 ## Menambah item portofolio
 
-Salin satu `<article class="card">` di `portfolio.html` ke panel yang sesuai
+Salin satu `<article class="card">` di bagian `#karya` pada `index.html` ke panel yang sesuai
 (`card award` untuk pencapaian). Thumbnail bisa berupa `<img class="card-img">`
 atau sertifikat PDF lewat `<canvas class="card-img" data-pdf="assets/sertifikat/nama.pdf">`.
-Jangan lupa memperbarui angka pada folder di `index.html`.
+Jangan lupa memperbarui angka pada folder di bagian Portfolio.
