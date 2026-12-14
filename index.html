@@ -215,12 +215,15 @@
         </a>
       </div>
 
-      <!-- Scroll melewati titik ini = pindah ke portfolio.html -->
-      <div class="pb-16 text-center">
-        <a href="portfolio.html" id="portfolio-trigger" class="inline-flex flex-col items-center gap-1 text-sm font-semibold text-card-muted no-underline hover:text-brand">
-          Scroll untuk melihat semua portofolio
-          <span class="animate-bounce text-lg" aria-hidden="true">&darr;</span>
-        </a>
+      <!-- Teks PORTFOLIO membesar mengikuti scroll sampai menutupi layar,
+           lalu pindah ke portfolio.html -->
+      <div class="zoom-stage relative -mx-6 h-[300vh] bg-[#0b0f19]" id="zoom-stage" data-href="portfolio.html">
+        <div class="sticky top-0 flex h-screen items-center justify-center overflow-hidden">
+          <p class="zoom-hint absolute bottom-10 text-sm font-semibold text-white/60" aria-hidden="true">Scroll terus &darr;</p>
+          <div class="zoom-word text-[clamp(4rem,13vw,11rem)] leading-none font-extrabold tracking-[0.03em] text-white select-none" id="zoom-word" aria-hidden="true">PORTFOLIO</div>
+          <div class="zoom-cover pointer-events-none absolute inset-0 bg-slate-50" aria-hidden="true"></div>
+        </div>
+        <a href="portfolio.html" class="btn sr-only focus:not-sr-only focus:absolute focus:top-24 focus:left-1/2 focus:z-10 focus:-translate-x-1/2">Buka halaman portofolio</a>
       </div>
     </section>
 
