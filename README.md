@@ -1,35 +1,35 @@
 # Portofolio Balqis Salimah Humairoh
 
-Situs portofolio statis (2 halaman) yang dibangun dengan **Vite** dan **Tailwind CSS v4**.
+Situs portofolio statis (2 halaman) dengan **Tailwind CSS v4 lewat CDN**.
+Tidak perlu npm, build, atau instalasi apa pun.
 
 ## Menjalankan
 
-```bash
-npm install
-npm run dev      # server pengembangan, http://localhost:5173
-npm run build    # hasil siap upload ada di folder dist/
-npm run preview  # coba hasil build secara lokal
-```
+Buka `index.html` langsung di browser, atau pakai ekstensi **Live Server** di VS Code.
+Untuk online, upload seluruh folder apa adanya (GitHub Pages, Netlify, dll.).
+
+> Thumbnail sertifikat PDF hanya muncul jika dibuka lewat server (Live Server / hosting),
+> karena browser memblokir pembacaan file PDF dari `file://`.
 
 ## Struktur
 
 ```
-index.html            Halaman utama: Home, About, Portfolio (folder), Contact
-portfolio.html        Daftar organisasi, kepanitiaan, pencapaian (tab + carousel)
-src/
-  main.css            Tailwind + token warna (@theme) + komponen & efek khusus
-  js/home.js          Entry script index.html
-  js/portfolio.js     Entry script portfolio.html
-  js/modules/         Satu file per fitur (navbar, form kontak, tab, modal, dll.)
-public/               Disalin apa adanya ke dist/
-  images/             Foto profil
-  files/              CV (PDF)
-  sertifikat/         Sertifikat (JPG/PDF) dan foto kegiatan
+index.html        Halaman utama: Home, About, Portfolio (folder), Contact
+portfolio.html    Daftar organisasi, kepanitiaan, pencapaian (tab + carousel)
+css/style.css     Warna, class yang dipakai berulang (card, btn, tab, ...) & efek khusus
+js/main.js        Semua interaksi kedua halaman
+assets/
+  images/         Foto profil
+  files/          CV (PDF)
+  sertifikat/     Sertifikat (JPG/PDF) dan foto kegiatan
 ```
+
+Styling utama ditulis sebagai utility class Tailwind langsung di HTML.
+Warna cukup diubah di bagian `:root` pada `css/style.css`.
 
 ## Menambah item portofolio
 
 Salin satu `<article class="card">` di `portfolio.html` ke panel yang sesuai
 (`card award` untuk pencapaian). Thumbnail bisa berupa `<img class="card-img">`
-atau sertifikat PDF lewat `<canvas class="card-img" data-pdf="sertifikat/nama.pdf">`.
+atau sertifikat PDF lewat `<canvas class="card-img" data-pdf="assets/sertifikat/nama.pdf">`.
 Jangan lupa memperbarui angka pada folder di `index.html`.

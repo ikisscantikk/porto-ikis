@@ -8,7 +8,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/src/main.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    /* Warna diambil dari css/style.css, jadi cukup diubah di sana. */
+    @theme inline {
+      --font-sans: var(--font);
+      --color-ink: var(--ink);
+      --color-muted: var(--muted);
+      --color-paper: var(--paper);
+      --color-card-ink: var(--card-ink);
+      --color-card-muted: var(--card-muted);
+      --color-brand: var(--brand);
+      --color-brand-soft: var(--brand-soft);
+      --color-brand-dark: var(--brand-dark);
+    }
+  </style>
 </head>
 <body class="bg-slate-50">
 
@@ -17,7 +32,7 @@
     <nav class="pointer-events-auto flex gap-1 rounded-full border border-white/10 bg-[#0a101e]/70 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur-md" aria-label="Navigasi utama">
       <a href="index.html#home" class="nav-link">Home</a>
       <a href="index.html#about" class="nav-link">About</a>
-      <a href="portfolio.html" class="nav-link" data-active aria-current="page">Portfolio</a>
+      <a href="portfolio.html" class="nav-link" aria-current="page">Portfolio</a>
       <a href="index.html#contact" class="nav-link">Contact</a>
     </nav>
   </header>
@@ -62,19 +77,19 @@
       <!-- Kepanitiaan -->
       <div class="panel" id="panel-kepanitiaan" role="tabpanel" aria-labelledby="tab-kepanitiaan" hidden>
         <article class="card">
-          <canvas class="card-img" data-pdf="sertifikat/ekspedisi-vokasi.pdf" role="img" aria-label="Sertifikat Steering Committee Lomba Business Plan Nasional"></canvas>
+          <canvas class="card-img" data-pdf="assets/sertifikat/ekspedisi-vokasi.pdf" role="img" aria-label="Sertifikat Steering Committee Lomba Business Plan Nasional"></canvas>
           <span class="card-tag">2026</span>
           <h4>Steering Committee Lomba Business Plan Nasional</h4>
           <p>Memberikan arahan strategis dan mengawasi seluruh tahapan lomba tingkat nasional (Ekspedisi Vokasi 2026).</p>
         </article>
         <article class="card">
-          <img class="card-img" src="sertifikat/vokspreneur.jpg" alt="Sertifikat Steering Committee Vokspreneur 2026" loading="lazy">
+          <img class="card-img" src="assets/sertifikat/vokspreneur.jpg" alt="Sertifikat Steering Committee Vokspreneur 2026" loading="lazy">
           <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2026</span>
           <h4>Steering Committee Vokspreneur 2026</h4>
           <p>Mengawasi dan mengarahkan program inkubasi bisnis mahasiswa melalui Bootcamp, mentoring kewirausahaan, dan bazar sebagai wadah praktik bisnis.</p>
         </article>
         <article class="card">
-          <img class="card-img" src="sertifikat/sambang-desa.jpg" alt="Sertifikat Panitia Sambang Desa" loading="lazy">
+          <img class="card-img" src="assets/sertifikat/sambang-desa.jpg" alt="Sertifikat Panitia Sambang Desa" loading="lazy">
           <span class="card-tag">2025</span>
           <h4>Wakil Ketua Pelaksana Sambang Desa</h4>
           <p>Mengkoordinasikan tim dan menyusun strategi program pengabdian di Desa Tambaksari, Kec. Purwodadi, Kab. Pasuruan.</p>
@@ -90,13 +105,13 @@
           <p>Mengkoordinasikan perencanaan dan pelaksanaan AIRLC 5.0, mulai dari penyusunan rundown, koordinasi narasumber dan moderator, hingga memastikan konferensi internasional berjalan lancar.</p>
         </article>
         <article class="card">
-          <img class="card-img" src="sertifikat/skora-sekolah-rakyat.jpg" alt="Sertifikat Koordinator Tendik Sekolah Rakyat" loading="lazy">
+          <img class="card-img" src="assets/sertifikat/skora-sekolah-rakyat.jpg" alt="Sertifikat Koordinator Tendik Sekolah Rakyat" loading="lazy">
           <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2025</span>
           <h4>Koordinator Tendik Sekolah Rakyat</h4>
           <p>Berperan sebagai koordinator tenaga pendidik pada kegiatan pengabdian masyarakat Skora &ldquo;Sekolah Rakyat&rdquo; Kementerian Pengmas &amp; Pariwisata BEM Fakultas Vokasi Unair (31 Okt &ndash; 2 Nov 2025).</p>
         </article>
         <article class="card">
-          <canvas class="card-img" data-pdf="sertifikat/seminar-berdikari.pdf" role="img" aria-label="Sertifikat Koordinator Konsumsi Seminar Berdikari"></canvas>
+          <canvas class="card-img" data-pdf="assets/sertifikat/seminar-berdikari.pdf" role="img" aria-label="Sertifikat Koordinator Konsumsi Seminar Berdikari"></canvas>
           <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2025</span>
           <h4>Koordinator Konsumsi Seminar Berdikari</h4>
           <p>Koordinator konsumsi seminar &ldquo;Bekal Kompetensi yang Ideal untuk Menuju Kesiapan Dunia Profesional&rdquo; oleh Kementerian Dalam Negeri BEM Fakultas Vokasi Unair (24 Agu 2025).</p>
@@ -106,56 +121,56 @@
       <!-- Pencapaian -->
       <div class="panel" id="panel-pencapaian" role="tabpanel" aria-labelledby="tab-pencapaian" hidden>
         <article class="card award">
-          <canvas class="card-img" data-pdf="sertifikat/aye-bisnis-terpilih.pdf" role="img" aria-label="Sertifikat Awardee Airlangga Young Entrepreneur"></canvas>
+          <canvas class="card-img" data-pdf="assets/sertifikat/aye-bisnis-terpilih.pdf" role="img" aria-label="Sertifikat Awardee Airlangga Young Entrepreneur"></canvas>
           <span class="card-tag">DPKKA Unair &middot; 2025 &middot; 30 SKP</span>
           <h4>Awardee Airlangga Young Entrepreneur (Bisnis Terpilih)</h4>
           <p>Peserta dengan Bisnis Terpilih dalam rangkaian program Airlangga Young Entrepreneur (AYE) 2025 tingkat Universitas Airlangga.</p>
           <button type="button" class="btn mt-3.5 px-[18px] py-[9px] text-[0.85rem]" data-modal="modal-aye">Detail &rarr;</button>
         </article>
         <article class="card award">
-          <canvas class="card-img" data-pdf="sertifikat/aye-expo.pdf" role="img" aria-label="Sertifikat Pameran Kewirausahaan AYE EXPO"></canvas>
+          <canvas class="card-img" data-pdf="assets/sertifikat/aye-expo.pdf" role="img" aria-label="Sertifikat Pameran Kewirausahaan AYE EXPO"></canvas>
           <span class="card-tag">DPKKA Unair &middot; 2025 &middot; 10 SKP</span>
           <h4>Peserta Pameran Kewirausahaan AYE EXPO</h4>
           <p>Berpartisipasi dalam Pameran Kewirausahaan AYE EXPO program Airlangga Young Entrepreneur di Balai Pemuda, Surabaya.</p>
         </article>
         <article class="card award">
-          <img class="card-img" src="sertifikat/ojk-finalis.jpg" alt="Sertifikat Finalis Wirausaha Muda Syariah Nasional OJK" loading="lazy">
+          <img class="card-img" src="assets/sertifikat/ojk-finalis.jpg" alt="Sertifikat Finalis Wirausaha Muda Syariah Nasional OJK" loading="lazy">
           <span class="card-tag">Otoritas Jasa Keuangan &middot; 2025</span>
           <h4>Finalis Wirausaha Muda Syariah Nasional (10 Besar)</h4>
           <p>10 Besar Peserta pada Kompetisi Wirausaha Muda Syariah Indonesia Sharia Financial Olympiad (ISFO) 2025 yang diselenggarakan oleh OJK.</p>
         </article>
         <article class="card award">
-          <img class="card-img" src="sertifikat/ojk-semifinalis.jpg" alt="Sertifikat Semifinalis Wirausaha Muda Syariah Nasional OJK" loading="lazy">
+          <img class="card-img" src="assets/sertifikat/ojk-semifinalis.jpg" alt="Sertifikat Semifinalis Wirausaha Muda Syariah Nasional OJK" loading="lazy">
           <span class="card-tag">Otoritas Jasa Keuangan &middot; 2025</span>
           <h4>Semifinalis Bisnis Plan OJK (20 Besar)</h4>
           <p>20 Besar Peserta pada Kompetisi Wirausaha Muda Syariah Indonesia Sharia Financial Olympiad (ISFO) 2025 yang diselenggarakan oleh OJK.</p>
         </article>
         <article class="card award">
-          <canvas class="card-img" data-pdf="sertifikat/business-plan-nasional.pdf" role="img" aria-label="Sertifikat Kompetisi Business Plan Nasional"></canvas>
+          <canvas class="card-img" data-pdf="assets/sertifikat/business-plan-nasional.pdf" role="img" aria-label="Sertifikat Kompetisi Business Plan Nasional"></canvas>
           <span class="card-tag">Pemuda Internasional &middot; 2025</span>
           <h4>Semifinalis Kompetisi Business Plan Nasional</h4>
           <p>Semifinalis kompetisi nasional Business Plan yang diselenggarakan oleh Pemuda Internasional by PT. Ikutlomba Kreasi Media (30 Des 2025).</p>
         </article>
         <article class="card award">
-          <img class="card-img" src="sertifikat/anri-sikn.jpg" alt="Sertifikat Praktik Kerja SIKN ANRI" loading="lazy">
+          <img class="card-img" src="assets/sertifikat/anri-sikn.jpg" alt="Sertifikat Praktik Kerja SIKN ANRI" loading="lazy">
           <span class="card-tag">ANRI &amp; FKMSA Jatim &middot; 2025</span>
           <h4>Praktik Kerja Sistem Informasi Kearsipan Nasional (SIKN)</h4>
           <p>Peserta praktik kerja SIKN yang diselenggarakan oleh FKMSA Provinsi Jawa Timur bekerja sama dengan Arsip Nasional Republik Indonesia (Jan &ndash; Mar 2025).</p>
         </article>
         <article class="card award">
-          <img class="card-img" src="sertifikat/bank-jatim-syariah.jpg" alt="Sertifikat PKL Bank Jatim Syariah" loading="lazy">
+          <img class="card-img" src="assets/sertifikat/bank-jatim-syariah.jpg" alt="Sertifikat PKL Bank Jatim Syariah" loading="lazy">
           <span class="card-tag">Bank Jatim Syariah &middot; 2026</span>
           <h4>Praktek Kerja Lapangan (Nilai Baik)</h4>
           <p>Menyelesaikan Praktek Kerja Lapangan di Cabang Syariah Surabaya PT. Bank Pembangunan Daerah Jawa Timur Tbk dengan predikat Nilai Baik.</p>
         </article>
         <article class="card award">
-          <canvas class="card-img" data-pdf="sertifikat/lkmm-td.pdf" role="img" aria-label="Sertifikat LKMM-TD"></canvas>
+          <canvas class="card-img" data-pdf="assets/sertifikat/lkmm-td.pdf" role="img" aria-label="Sertifikat LKMM-TD"></canvas>
           <span class="card-tag">Fakultas Vokasi Unair &middot; 2026</span>
           <h4>LKMM-TD (Latihan Ketrampilan Manajemen Mahasiswa Tingkat Dasar)</h4>
           <p>Peserta pelatihan manajemen dan kepemimpinan mahasiswa tingkat dasar Fakultas Vokasi Universitas Airlangga (13 Jun 2026).</p>
         </article>
         <article class="card award">
-          <canvas class="card-img" data-pdf="sertifikat/heroes-campus-visit.pdf" role="img" aria-label="Sertifikat Studi Banding Heroes Campus Visit"></canvas>
+          <canvas class="card-img" data-pdf="assets/sertifikat/heroes-campus-visit.pdf" role="img" aria-label="Sertifikat Studi Banding Heroes Campus Visit"></canvas>
           <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2026</span>
           <h4>Studi Banding Heroes Campus Visit</h4>
           <p>Peserta studi banding bertema &ldquo;Empowering Future Leaders&rdquo; oleh Kementerian Hubungan Luar BEM Fakultas Vokasi Unair (27 Jun 2026).</p>
@@ -167,8 +182,8 @@
         </article>
       </div>
 
-      <button type="button" class="carousel-btn -left-[18px]" data-dir="-1" aria-label="Geser ke kiri">&#8249;</button>
-      <button type="button" class="carousel-btn -right-[18px]" data-dir="1" aria-label="Geser ke kanan">&#8250;</button>
+      <button type="button" class="carousel-btn" data-dir="-1" aria-label="Geser ke kiri">&#8249;</button>
+      <button type="button" class="carousel-btn" data-dir="1" aria-label="Geser ke kanan">&#8250;</button>
     </div>
   </main>
 
@@ -195,25 +210,26 @@
       </p>
       <div class="grid gap-4 sm:grid-cols-2">
         <figure class="group overflow-hidden rounded-[14px] border border-slate-200 bg-white shadow-[0_6px_18px_rgba(15,23,42,0.06)]">
-          <img class="aspect-4/3 w-full object-cover transition-transform duration-350 group-hover:scale-104" src="sertifikat/aye-1.jpg" alt="Awardee AYE 2025" loading="lazy">
+          <img class="aspect-4/3 w-full object-cover transition-transform duration-350 group-hover:scale-104" src="assets/sertifikat/aye-1.jpg" alt="Awardee AYE 2025" loading="lazy">
           <figcaption class="px-3 py-2.5 text-center text-[0.8rem] font-semibold text-slate-600">Momen Awarding AYE 2025</figcaption>
         </figure>
         <figure class="group overflow-hidden rounded-[14px] border border-slate-200 bg-white shadow-[0_6px_18px_rgba(15,23,42,0.06)]">
-          <img class="aspect-4/3 w-full object-cover transition-transform duration-350 group-hover:scale-104" src="sertifikat/aye-2.jpg" alt="Kegiatan Mindpreneur AYE 2025" loading="lazy">
+          <img class="aspect-4/3 w-full object-cover transition-transform duration-350 group-hover:scale-104" src="assets/sertifikat/aye-2.jpg" alt="Kegiatan Mindpreneur AYE 2025" loading="lazy">
           <figcaption class="px-3 py-2.5 text-center text-[0.8rem] font-semibold text-slate-600">Sesi Bootcamp &amp; Mindpreneur</figcaption>
         </figure>
         <figure class="group overflow-hidden rounded-[14px] border border-slate-200 bg-white shadow-[0_6px_18px_rgba(15,23,42,0.06)]">
-          <img class="aspect-4/3 w-full object-cover transition-transform duration-350 group-hover:scale-104" src="sertifikat/aye-3.jpg" alt="Sesi Mentoring dan Diskusi AYE 2025" loading="lazy">
+          <img class="aspect-4/3 w-full object-cover transition-transform duration-350 group-hover:scale-104" src="assets/sertifikat/aye-3.jpg" alt="Sesi Mentoring dan Diskusi AYE 2025" loading="lazy">
           <figcaption class="px-3 py-2.5 text-center text-[0.8rem] font-semibold text-slate-600">Mentoring &amp; Diskusi Bisnis</figcaption>
         </figure>
         <figure class="group overflow-hidden rounded-[14px] border border-slate-200 bg-white shadow-[0_6px_18px_rgba(15,23,42,0.06)]">
-          <img class="aspect-4/3 w-full object-cover transition-transform duration-350 group-hover:scale-104" src="sertifikat/aye-4.jpg" alt="Pemaparan Practical Entrepreneur AYE 2025" loading="lazy">
+          <img class="aspect-4/3 w-full object-cover transition-transform duration-350 group-hover:scale-104" src="assets/sertifikat/aye-4.jpg" alt="Pemaparan Practical Entrepreneur AYE 2025" loading="lazy">
           <figcaption class="px-3 py-2.5 text-center text-[0.8rem] font-semibold text-slate-600">Pitching &amp; Practical Entrepreneur</figcaption>
         </figure>
       </div>
     </div>
   </div>
 
-  <script type="module" src="/src/js/portfolio.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
