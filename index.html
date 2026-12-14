@@ -44,7 +44,11 @@
       <div class="absolute inset-x-[-10%] -bottom-[35%] h-[70%] bg-[radial-gradient(ellipse_at_30%_100%,rgba(59,130,246,0.55),transparent_60%),radial-gradient(ellipse_at_75%_100%,rgba(236,72,153,0.28),transparent_60%)] blur-[30px]" aria-hidden="true"></div>
       <h1 class="relative rise text-[clamp(2.6rem,9vw,6.5rem)] leading-[1.02] font-extrabold tracking-[-0.03em] text-white uppercase">Welcome<br>to my portfolio</h1>
       <p class="relative mt-[22px] font-medium text-[#b9c6e0]">Balqis Salimah Humairoh &middot; Kearsipan dan Informasi Digital</p>
-      <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-[0.82rem] text-[#9fb0d0] no-underline">Scroll untuk mengenal saya</a>
+      <div class="relative mt-8 flex flex-wrap justify-center gap-3">
+        <a href="#portfolio" class="btn">Lihat Portofolio</a>
+        <a href="#contact" class="btn bg-white/10! hover:bg-white/20!">Hubungi Saya</a>
+      </div>
+      <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-[0.82rem] text-[#9fb0d0] no-underline hover:text-white">Scroll untuk mengenal saya &darr;</a>
     </section>
 
     <!-- ABOUT -->
@@ -70,10 +74,11 @@
             melalui magang di Bank Jatim Syariah dan Dinas Perpustakaan dan Kearsipan Kota Surabaya.
             Aktif memimpin organisasi dan kepanitiaan tingkat kampus hingga nasional.
           </p>
-          <a href="#portfolio" class="btn">Lihat Portofolio</a>
+          <a href="#contact" class="btn bg-white/10! hover:bg-white/20!">Hubungi Saya</a>
         </div>
       </div>
 
+      <!-- Pendidikan & pengalaman -->
       <div class="mx-auto mt-[110px] grid max-w-[1000px] gap-11 md:grid-cols-2 md:gap-14">
         <!-- Education -->
         <div>
@@ -146,7 +151,7 @@
       </div>
 
       <!-- Skills -->
-      <div class="mx-auto mt-[30px] grid max-w-[1000px] gap-11 md:grid-cols-2 md:gap-14">
+      <div class="mx-auto mt-12 grid max-w-[1000px] gap-11 md:grid-cols-2 md:gap-14">
         <div>
           <h3 class="col-title">Hard Skill</h3>
           <ul class="flex flex-wrap gap-2.5">
@@ -171,212 +176,201 @@
       </div>
     </section>
 
+    <!-- TRANSISI: teks PORTFOLIO membesar mengikuti scroll sampai menutupi layar.
+         Scroll ke atas membalik zoom. -->
+    <div class="zoom-stage relative h-[250vh] bg-ink" id="zoom-stage" aria-hidden="true">
+      <div class="sticky top-0 flex h-screen items-center justify-center overflow-hidden">
+        <p class="zoom-hint absolute bottom-10 text-sm font-semibold text-white/60">Scroll untuk melihat portofolio &darr;</p>
+        <div class="zoom-word text-[clamp(4rem,13vw,11rem)] leading-none font-extrabold tracking-[0.03em] text-white select-none" id="zoom-word">PORTFOLIO</div>
+        <div class="zoom-cover pointer-events-none absolute inset-0 bg-slate-50"></div>
+      </div>
+    </div>
+
     <!-- PORTFOLIO -->
-    <section id="portfolio" class="bg-paper px-6 pt-[110px] text-card-ink">
+    <section id="portfolio" class="bg-slate-50 px-6 pt-[90px] pb-[100px] text-card-ink">
       <h2 class="section-title">Portfolio</h2>
+      <p class="mx-auto -mt-6 mb-28 max-w-[46ch] text-center text-[0.95rem] text-card-muted">
+        Pilih folder untuk melihat pengalaman organisasi, kepanitiaan, dan pencapaian saya.
+      </p>
 
-      <!-- Folder: klik untuk melompat ke daftar dengan tab yang sesuai -->
-      <div class="mx-auto mb-14 grid max-w-[820px] grid-cols-3 gap-3 sm:gap-7">
-        <a href="#karya" data-tab="organisasi" class="folder relative block h-[150px] transition-transform duration-250 hover:-translate-y-1.5 sm:h-[190px]">
-          <span class="folder-back absolute inset-0 rounded-[14px] bg-linear-to-b from-[#2a3142] to-[#151a26]"></span>
+      <!-- Folder = tab kategori -->
+      <div class="mx-auto mb-12 grid max-w-[820px] grid-cols-3 gap-3 sm:gap-7" role="tablist" aria-label="Kategori portofolio">
+        <button type="button" class="folder relative block h-[150px] cursor-pointer transition-transform duration-250 hover:-translate-y-1.5 sm:h-[190px]" role="tab" id="tab-organisasi" data-tab="organisasi" aria-controls="panel-organisasi" aria-selected="true">
+          <span class="folder-back absolute inset-0 rounded-[14px]"></span>
           <span class="folder-docs pointer-events-none absolute inset-[14px_16px_24px] z-2" aria-hidden="true">
-            <img src="assets/sertifikat/vokspreneur.jpg" alt="">
-            <img src="assets/sertifikat/skora-sekolah-rakyat.jpg" alt="">
-            <img src="assets/sertifikat/sambang-desa.jpg" alt="">
+            <img src="assets/sertifikat/vokspreneur.jpg" alt="" loading="lazy">
+            <img src="assets/sertifikat/skora-sekolah-rakyat.jpg" alt="" loading="lazy">
+            <img src="assets/sertifikat/sambang-desa.jpg" alt="" loading="lazy">
           </span>
-          <span class="absolute inset-x-0 bottom-0 z-3 flex h-[72%] flex-col justify-end rounded-[14px] border-t border-white/18 bg-linear-to-b from-[#3c4458]/92 to-[#121621]/97 p-3 text-left text-white shadow-[0_14px_28px_rgba(15,23,42,0.28)] sm:p-[18px]">
-            <span class="text-[1.3rem] leading-none font-extrabold sm:text-[1.6rem]">4</span>
-            <span class="mt-1 text-[0.74rem] font-semibold text-[#c4cde0] sm:text-[0.85rem]">Organisasi</span>
+          <span class="folder-front absolute inset-x-0 bottom-0 z-3 flex h-[72%] flex-col justify-end rounded-[14px] border-t border-white/18 p-3 text-left text-white shadow-[0_14px_28px_rgba(15,23,42,0.28)] sm:p-[18px]">
+            <span class="text-[1.3rem] leading-none font-extrabold sm:text-[1.6rem]" data-count="organisasi">4</span>
+            <span class="mt-1 text-[0.74rem] font-semibold text-white/80 sm:text-[0.85rem]">Organisasi</span>
           </span>
-        </a>
-        <a href="#karya" data-tab="kepanitiaan" class="folder relative block h-[150px] transition-transform duration-250 hover:-translate-y-1.5 sm:h-[190px]">
-          <span class="folder-back absolute inset-0 rounded-[14px] bg-linear-to-b from-[#2a3142] to-[#151a26]"></span>
+        </button>
+        <button type="button" class="folder relative block h-[150px] cursor-pointer transition-transform duration-250 hover:-translate-y-1.5 sm:h-[190px]" role="tab" id="tab-kepanitiaan" data-tab="kepanitiaan" aria-controls="panel-kepanitiaan" aria-selected="false">
+          <span class="folder-back absolute inset-0 rounded-[14px]"></span>
           <span class="folder-docs pointer-events-none absolute inset-[14px_16px_24px] z-2" aria-hidden="true">
-            <img src="assets/sertifikat/vokspreneur.jpg" alt="">
-            <img src="assets/sertifikat/skora-sekolah-rakyat.jpg" alt="">
-            <img src="assets/sertifikat/sambang-desa.jpg" alt="">
+            <img src="assets/sertifikat/vokspreneur.jpg" alt="" loading="lazy">
+            <img src="assets/sertifikat/skora-sekolah-rakyat.jpg" alt="" loading="lazy">
+            <img src="assets/sertifikat/sambang-desa.jpg" alt="" loading="lazy">
           </span>
-          <span class="absolute inset-x-0 bottom-0 z-3 flex h-[72%] flex-col justify-end rounded-[14px] border-t border-white/18 bg-linear-to-b from-[#3c4458]/92 to-[#121621]/97 p-3 text-left text-white shadow-[0_14px_28px_rgba(15,23,42,0.28)] sm:p-[18px]">
-            <span class="text-[1.3rem] leading-none font-extrabold sm:text-[1.6rem]">7</span>
-            <span class="mt-1 text-[0.74rem] font-semibold text-[#c4cde0] sm:text-[0.85rem]">Kepanitiaan</span>
+          <span class="folder-front absolute inset-x-0 bottom-0 z-3 flex h-[72%] flex-col justify-end rounded-[14px] border-t border-white/18 p-3 text-left text-white shadow-[0_14px_28px_rgba(15,23,42,0.28)] sm:p-[18px]">
+            <span class="text-[1.3rem] leading-none font-extrabold sm:text-[1.6rem]" data-count="kepanitiaan">7</span>
+            <span class="mt-1 text-[0.74rem] font-semibold text-white/80 sm:text-[0.85rem]">Kepanitiaan</span>
           </span>
-        </a>
-        <a href="#karya" data-tab="pencapaian" class="folder relative block h-[150px] transition-transform duration-250 hover:-translate-y-1.5 sm:h-[190px]">
-          <span class="folder-back absolute inset-0 rounded-[14px] bg-linear-to-b from-[#2a3142] to-[#151a26]"></span>
+        </button>
+        <button type="button" class="folder relative block h-[150px] cursor-pointer transition-transform duration-250 hover:-translate-y-1.5 sm:h-[190px]" role="tab" id="tab-pencapaian" data-tab="pencapaian" aria-controls="panel-pencapaian" aria-selected="false">
+          <span class="folder-back absolute inset-0 rounded-[14px]"></span>
           <span class="folder-docs pointer-events-none absolute inset-[14px_16px_24px] z-2" aria-hidden="true">
-            <img src="assets/sertifikat/ojk-finalis.jpg" alt="">
-            <img src="assets/sertifikat/anri-sikn.jpg" alt="">
-            <img src="assets/sertifikat/bank-jatim-syariah.jpg" alt="">
+            <img src="assets/sertifikat/ojk-finalis.jpg" alt="" loading="lazy">
+            <img src="assets/sertifikat/anri-sikn.jpg" alt="" loading="lazy">
+            <img src="assets/sertifikat/bank-jatim-syariah.jpg" alt="" loading="lazy">
           </span>
-          <span class="absolute inset-x-0 bottom-0 z-3 flex h-[72%] flex-col justify-end rounded-[14px] border-t border-white/18 bg-linear-to-b from-[#3c4458]/92 to-[#121621]/97 p-3 text-left text-white shadow-[0_14px_28px_rgba(15,23,42,0.28)] sm:p-[18px]">
-            <span class="text-[1.3rem] leading-none font-extrabold sm:text-[1.6rem]">10</span>
-            <span class="mt-1 text-[0.74rem] font-semibold text-[#c4cde0] sm:text-[0.85rem]">Pencapaian</span>
+          <span class="folder-front absolute inset-x-0 bottom-0 z-3 flex h-[72%] flex-col justify-end rounded-[14px] border-t border-white/18 p-3 text-left text-white shadow-[0_14px_28px_rgba(15,23,42,0.28)] sm:p-[18px]">
+            <span class="text-[1.3rem] leading-none font-extrabold sm:text-[1.6rem]" data-count="pencapaian">10</span>
+            <span class="mt-1 text-[0.74rem] font-semibold text-white/80 sm:text-[0.85rem]">Pencapaian</span>
           </span>
-        </a>
+        </button>
       </div>
 
-      <!-- Teks PORTFOLIO membesar mengikuti scroll sampai menutupi layar,
-           lalu bagian daftar portofolio di bawahnya muncul -->
-      <div class="zoom-stage relative -mx-6 h-[300vh] bg-[#0b0f19]" id="zoom-stage" aria-hidden="true">
-        <div class="sticky top-0 flex h-screen items-center justify-center overflow-hidden">
-          <p class="zoom-hint absolute bottom-10 text-sm font-semibold text-white/60">Scroll terus &darr;</p>
-          <div class="zoom-word text-[clamp(4rem,13vw,11rem)] leading-none font-extrabold tracking-[0.03em] text-white select-none" id="zoom-word">PORTFOLIO</div>
-          <div class="zoom-cover pointer-events-none absolute inset-0 bg-slate-50"></div>
-        </div>
+      <!-- Daftar kartu per kategori -->
+      <div class="mx-auto max-w-[1120px]">
+      <!-- Organisasi -->
+      <div class="panel" id="panel-organisasi" role="tabpanel" aria-labelledby="tab-organisasi">
+        <article class="card">
+          <span class="card-tag">HIMA Kearsipan dan Informasi Digital Unair &middot; 2025</span>
+          <h4>Bendahara Program Studi</h4>
+          <p>Mengelola administrasi dan kelancaran arus kas serta menyusun laporan keuangan yang transparan.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">HIMA Kearsipan dan Informasi Digital Unair &middot; 2025</span>
+          <h4>Staff Ilmu &amp; Prestasi</h4>
+          <p>Mendukung kegiatan akademik dan pengembangan prestasi mahasiswa program studi kearsipan.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2026</span>
+          <h4>Menteri Ekonomi Kreatif</h4>
+          <p>Memimpin departemen dalam program kewirausahaan mahasiswa dan mengelola bisnis F&amp;B.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2025</span>
+          <h4>Staff Pengmas &amp; Pariwisata</h4>
+          <p>Mendukung pelaksanaan program sosial dan pendidikan masyarakat.</p>
+        </article>
       </div>
-    </section>
 
-    <!-- DAFTAR PORTOFOLIO (muncul setelah zoom) -->
-    <section id="karya" class="bg-slate-50 px-6 pt-10 pb-[100px] text-card-ink" aria-label="Daftar portofolio">
-      <!-- Tab kategori -->
-      <div class="mx-auto mb-9 grid max-w-[520px] grid-cols-3 gap-1.5 rounded-[14px] bg-white p-1.5 shadow-[0_10px_30px_rgba(15,23,42,0.1)]" role="tablist" aria-label="Kategori portofolio">
-        <button class="tab" role="tab" type="button" id="tab-organisasi" data-tab="organisasi" aria-controls="panel-organisasi" aria-selected="true">Organisasi</button>
-        <button class="tab" role="tab" type="button" id="tab-kepanitiaan" data-tab="kepanitiaan" aria-controls="panel-kepanitiaan" aria-selected="false">Kepanitiaan</button>
-        <button class="tab" role="tab" type="button" id="tab-pencapaian" data-tab="pencapaian" aria-controls="panel-pencapaian" aria-selected="false">Pencapaian</button>
+      <!-- Kepanitiaan -->
+      <div class="panel" id="panel-kepanitiaan" role="tabpanel" aria-labelledby="tab-kepanitiaan" hidden>
+        <article class="card">
+          <canvas class="card-img" data-pdf="assets/sertifikat/ekspedisi-vokasi.pdf" role="img" aria-label="Sertifikat Steering Committee Lomba Business Plan Nasional"></canvas>
+          <span class="card-tag">2026</span>
+          <h4>Steering Committee Lomba Business Plan Nasional</h4>
+          <p>Memberikan arahan strategis dan mengawasi seluruh tahapan lomba tingkat nasional (Ekspedisi Vokasi 2026).</p>
+        </article>
+        <article class="card">
+          <img class="card-img" src="assets/sertifikat/vokspreneur.jpg" alt="Sertifikat Steering Committee Vokspreneur 2026" loading="lazy">
+          <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2026</span>
+          <h4>Steering Committee Vokspreneur 2026</h4>
+          <p>Mengawasi dan mengarahkan program inkubasi bisnis mahasiswa melalui Bootcamp, mentoring kewirausahaan, dan bazar sebagai wadah praktik bisnis.</p>
+        </article>
+        <article class="card">
+          <img class="card-img" src="assets/sertifikat/sambang-desa.jpg" alt="Sertifikat Panitia Sambang Desa" loading="lazy">
+          <span class="card-tag">2025</span>
+          <h4>Wakil Ketua Pelaksana Sambang Desa</h4>
+          <p>Mengkoordinasikan tim dan menyusun strategi program pengabdian di Desa Tambaksari, Kec. Purwodadi, Kab. Pasuruan.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">2025</span>
+          <h4>Master of Ceremony PKKMB Universitas Airlangga</h4>
+          <p>Memandu rangkaian acara penerimaan mahasiswa baru tingkat universitas.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">2025</span>
+          <h4>Koordinator Acara Airlangga Record and Library Conference</h4>
+          <p>Mengkoordinasikan perencanaan dan pelaksanaan AIRLC 5.0, mulai dari penyusunan rundown, koordinasi narasumber dan moderator, hingga memastikan konferensi internasional berjalan lancar.</p>
+        </article>
+        <article class="card">
+          <img class="card-img" src="assets/sertifikat/skora-sekolah-rakyat.jpg" alt="Sertifikat Koordinator Tendik Sekolah Rakyat" loading="lazy">
+          <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2025</span>
+          <h4>Koordinator Tendik Sekolah Rakyat</h4>
+          <p>Berperan sebagai koordinator tenaga pendidik pada kegiatan pengabdian masyarakat Skora &ldquo;Sekolah Rakyat&rdquo; Kementerian Pengmas &amp; Pariwisata BEM Fakultas Vokasi Unair (31 Okt &ndash; 2 Nov 2025).</p>
+        </article>
+        <article class="card">
+          <canvas class="card-img" data-pdf="assets/sertifikat/seminar-berdikari.pdf" role="img" aria-label="Sertifikat Koordinator Konsumsi Seminar Berdikari"></canvas>
+          <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2025</span>
+          <h4>Koordinator Konsumsi Seminar Berdikari</h4>
+          <p>Koordinator konsumsi seminar &ldquo;Bekal Kompetensi yang Ideal untuk Menuju Kesiapan Dunia Profesional&rdquo; oleh Kementerian Dalam Negeri BEM Fakultas Vokasi Unair (24 Agu 2025).</p>
+        </article>
       </div>
 
-      <!-- Carousel kartu -->
-      <div class="relative mx-auto max-w-[1120px]" id="carousel">
-
-        <!-- Organisasi -->
-        <div class="panel" id="panel-organisasi" role="tabpanel" aria-labelledby="tab-organisasi">
-          <article class="card">
-            <span class="card-tag">HIMA Kearsipan dan Informasi Digital Unair &middot; 2025</span>
-            <h4>Bendahara Program Studi</h4>
-            <p>Mengelola administrasi dan kelancaran arus kas serta menyusun laporan keuangan yang transparan.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">HIMA Kearsipan dan Informasi Digital Unair &middot; 2025</span>
-            <h4>Staff Ilmu &amp; Prestasi</h4>
-            <p>Mendukung kegiatan akademik dan pengembangan prestasi mahasiswa program studi kearsipan.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2026</span>
-            <h4>Menteri Ekonomi Kreatif</h4>
-            <p>Memimpin departemen dalam program kewirausahaan mahasiswa dan mengelola bisnis F&amp;B.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2025</span>
-            <h4>Staff Pengmas &amp; Pariwisata</h4>
-            <p>Mendukung pelaksanaan program sosial dan pendidikan masyarakat.</p>
-          </article>
-        </div>
-
-        <!-- Kepanitiaan -->
-        <div class="panel" id="panel-kepanitiaan" role="tabpanel" aria-labelledby="tab-kepanitiaan" hidden>
-          <article class="card">
-            <canvas class="card-img" data-pdf="assets/sertifikat/ekspedisi-vokasi.pdf" role="img" aria-label="Sertifikat Steering Committee Lomba Business Plan Nasional"></canvas>
-            <span class="card-tag">2026</span>
-            <h4>Steering Committee Lomba Business Plan Nasional</h4>
-            <p>Memberikan arahan strategis dan mengawasi seluruh tahapan lomba tingkat nasional (Ekspedisi Vokasi 2026).</p>
-          </article>
-          <article class="card">
-            <img class="card-img" src="assets/sertifikat/vokspreneur.jpg" alt="Sertifikat Steering Committee Vokspreneur 2026" loading="lazy">
-            <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2026</span>
-            <h4>Steering Committee Vokspreneur 2026</h4>
-            <p>Mengawasi dan mengarahkan program inkubasi bisnis mahasiswa melalui Bootcamp, mentoring kewirausahaan, dan bazar sebagai wadah praktik bisnis.</p>
-          </article>
-          <article class="card">
-            <img class="card-img" src="assets/sertifikat/sambang-desa.jpg" alt="Sertifikat Panitia Sambang Desa" loading="lazy">
-            <span class="card-tag">2025</span>
-            <h4>Wakil Ketua Pelaksana Sambang Desa</h4>
-            <p>Mengkoordinasikan tim dan menyusun strategi program pengabdian di Desa Tambaksari, Kec. Purwodadi, Kab. Pasuruan.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">2025</span>
-            <h4>Master of Ceremony PKKMB Universitas Airlangga</h4>
-            <p>Memandu rangkaian acara penerimaan mahasiswa baru tingkat universitas.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">2025</span>
-            <h4>Koordinator Acara Airlangga Record and Library Conference</h4>
-            <p>Mengkoordinasikan perencanaan dan pelaksanaan AIRLC 5.0, mulai dari penyusunan rundown, koordinasi narasumber dan moderator, hingga memastikan konferensi internasional berjalan lancar.</p>
-          </article>
-          <article class="card">
-            <img class="card-img" src="assets/sertifikat/skora-sekolah-rakyat.jpg" alt="Sertifikat Koordinator Tendik Sekolah Rakyat" loading="lazy">
-            <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2025</span>
-            <h4>Koordinator Tendik Sekolah Rakyat</h4>
-            <p>Berperan sebagai koordinator tenaga pendidik pada kegiatan pengabdian masyarakat Skora &ldquo;Sekolah Rakyat&rdquo; Kementerian Pengmas &amp; Pariwisata BEM Fakultas Vokasi Unair (31 Okt &ndash; 2 Nov 2025).</p>
-          </article>
-          <article class="card">
-            <canvas class="card-img" data-pdf="assets/sertifikat/seminar-berdikari.pdf" role="img" aria-label="Sertifikat Koordinator Konsumsi Seminar Berdikari"></canvas>
-            <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2025</span>
-            <h4>Koordinator Konsumsi Seminar Berdikari</h4>
-            <p>Koordinator konsumsi seminar &ldquo;Bekal Kompetensi yang Ideal untuk Menuju Kesiapan Dunia Profesional&rdquo; oleh Kementerian Dalam Negeri BEM Fakultas Vokasi Unair (24 Agu 2025).</p>
-          </article>
-        </div>
-
-        <!-- Pencapaian -->
-        <div class="panel" id="panel-pencapaian" role="tabpanel" aria-labelledby="tab-pencapaian" hidden>
-          <article class="card award">
-            <canvas class="card-img" data-pdf="assets/sertifikat/aye-bisnis-terpilih.pdf" role="img" aria-label="Sertifikat Awardee Airlangga Young Entrepreneur"></canvas>
-            <span class="card-tag">DPKKA Unair &middot; 2025 &middot; 30 SKP</span>
-            <h4>Awardee Airlangga Young Entrepreneur (Bisnis Terpilih)</h4>
-            <p>Peserta dengan Bisnis Terpilih dalam rangkaian program Airlangga Young Entrepreneur (AYE) 2025 tingkat Universitas Airlangga.</p>
-            <button type="button" class="btn mt-3.5 px-[18px] py-[9px] text-[0.85rem]" data-modal="modal-aye">Detail &rarr;</button>
-          </article>
-          <article class="card award">
-            <canvas class="card-img" data-pdf="assets/sertifikat/aye-expo.pdf" role="img" aria-label="Sertifikat Pameran Kewirausahaan AYE EXPO"></canvas>
-            <span class="card-tag">DPKKA Unair &middot; 2025 &middot; 10 SKP</span>
-            <h4>Peserta Pameran Kewirausahaan AYE EXPO</h4>
-            <p>Berpartisipasi dalam Pameran Kewirausahaan AYE EXPO program Airlangga Young Entrepreneur di Balai Pemuda, Surabaya.</p>
-          </article>
-          <article class="card award">
-            <img class="card-img" src="assets/sertifikat/ojk-finalis.jpg" alt="Sertifikat Finalis Wirausaha Muda Syariah Nasional OJK" loading="lazy">
-            <span class="card-tag">Otoritas Jasa Keuangan &middot; 2025</span>
-            <h4>Finalis Wirausaha Muda Syariah Nasional (10 Besar)</h4>
-            <p>10 Besar Peserta pada Kompetisi Wirausaha Muda Syariah Indonesia Sharia Financial Olympiad (ISFO) 2025 yang diselenggarakan oleh OJK.</p>
-          </article>
-          <article class="card award">
-            <img class="card-img" src="assets/sertifikat/ojk-semifinalis.jpg" alt="Sertifikat Semifinalis Wirausaha Muda Syariah Nasional OJK" loading="lazy">
-            <span class="card-tag">Otoritas Jasa Keuangan &middot; 2025</span>
-            <h4>Semifinalis Bisnis Plan OJK (20 Besar)</h4>
-            <p>20 Besar Peserta pada Kompetisi Wirausaha Muda Syariah Indonesia Sharia Financial Olympiad (ISFO) 2025 yang diselenggarakan oleh OJK.</p>
-          </article>
-          <article class="card award">
-            <canvas class="card-img" data-pdf="assets/sertifikat/business-plan-nasional.pdf" role="img" aria-label="Sertifikat Kompetisi Business Plan Nasional"></canvas>
-            <span class="card-tag">Pemuda Internasional &middot; 2025</span>
-            <h4>Semifinalis Kompetisi Business Plan Nasional</h4>
-            <p>Semifinalis kompetisi nasional Business Plan yang diselenggarakan oleh Pemuda Internasional by PT. Ikutlomba Kreasi Media (30 Des 2025).</p>
-          </article>
-          <article class="card award">
-            <img class="card-img" src="assets/sertifikat/anri-sikn.jpg" alt="Sertifikat Praktik Kerja SIKN ANRI" loading="lazy">
-            <span class="card-tag">ANRI &amp; FKMSA Jatim &middot; 2025</span>
-            <h4>Praktik Kerja Sistem Informasi Kearsipan Nasional (SIKN)</h4>
-            <p>Peserta praktik kerja SIKN yang diselenggarakan oleh FKMSA Provinsi Jawa Timur bekerja sama dengan Arsip Nasional Republik Indonesia (Jan &ndash; Mar 2025).</p>
-          </article>
-          <article class="card award">
-            <img class="card-img" src="assets/sertifikat/bank-jatim-syariah.jpg" alt="Sertifikat PKL Bank Jatim Syariah" loading="lazy">
-            <span class="card-tag">Bank Jatim Syariah &middot; 2026</span>
-            <h4>Praktek Kerja Lapangan (Nilai Baik)</h4>
-            <p>Menyelesaikan Praktek Kerja Lapangan di Cabang Syariah Surabaya PT. Bank Pembangunan Daerah Jawa Timur Tbk dengan predikat Nilai Baik.</p>
-          </article>
-          <article class="card award">
-            <canvas class="card-img" data-pdf="assets/sertifikat/lkmm-td.pdf" role="img" aria-label="Sertifikat LKMM-TD"></canvas>
-            <span class="card-tag">Fakultas Vokasi Unair &middot; 2026</span>
-            <h4>LKMM-TD (Latihan Ketrampilan Manajemen Mahasiswa Tingkat Dasar)</h4>
-            <p>Peserta pelatihan manajemen dan kepemimpinan mahasiswa tingkat dasar Fakultas Vokasi Universitas Airlangga (13 Jun 2026).</p>
-          </article>
-          <article class="card award">
-            <canvas class="card-img" data-pdf="assets/sertifikat/heroes-campus-visit.pdf" role="img" aria-label="Sertifikat Studi Banding Heroes Campus Visit"></canvas>
-            <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2026</span>
-            <h4>Studi Banding Heroes Campus Visit</h4>
-            <p>Peserta studi banding bertema &ldquo;Empowering Future Leaders&rdquo; oleh Kementerian Hubungan Luar BEM Fakultas Vokasi Unair (27 Jun 2026).</p>
-          </article>
-          <article class="card award">
-            <span class="card-tag">2025</span>
-            <h4>Semi Finalis Business Plan Pemuda Internasional</h4>
-            <p>Kompetisi business plan tingkat internasional.</p>
-          </article>
-        </div>
-
-        <button type="button" class="carousel-btn" data-dir="-1" aria-label="Geser ke kiri">&#8249;</button>
-        <button type="button" class="carousel-btn" data-dir="1" aria-label="Geser ke kanan">&#8250;</button>
+      <!-- Pencapaian -->
+      <div class="panel" id="panel-pencapaian" role="tabpanel" aria-labelledby="tab-pencapaian" hidden>
+        <article class="card award">
+          <canvas class="card-img" data-pdf="assets/sertifikat/aye-bisnis-terpilih.pdf" role="img" aria-label="Sertifikat Awardee Airlangga Young Entrepreneur"></canvas>
+          <span class="card-tag">DPKKA Unair &middot; 2025 &middot; 30 SKP</span>
+          <h4>Awardee Airlangga Young Entrepreneur (Bisnis Terpilih)</h4>
+          <p>Peserta dengan Bisnis Terpilih dalam rangkaian program Airlangga Young Entrepreneur (AYE) 2025 tingkat Universitas Airlangga.</p>
+          <button type="button" class="btn mt-3.5 px-[18px] py-[9px] text-[0.85rem]" data-modal="modal-aye">Detail &rarr;</button>
+        </article>
+        <article class="card award">
+          <canvas class="card-img" data-pdf="assets/sertifikat/aye-expo.pdf" role="img" aria-label="Sertifikat Pameran Kewirausahaan AYE EXPO"></canvas>
+          <span class="card-tag">DPKKA Unair &middot; 2025 &middot; 10 SKP</span>
+          <h4>Peserta Pameran Kewirausahaan AYE EXPO</h4>
+          <p>Berpartisipasi dalam Pameran Kewirausahaan AYE EXPO program Airlangga Young Entrepreneur di Balai Pemuda, Surabaya.</p>
+        </article>
+        <article class="card award">
+          <img class="card-img" src="assets/sertifikat/ojk-finalis.jpg" alt="Sertifikat Finalis Wirausaha Muda Syariah Nasional OJK" loading="lazy">
+          <span class="card-tag">Otoritas Jasa Keuangan &middot; 2025</span>
+          <h4>Finalis Wirausaha Muda Syariah Nasional (10 Besar)</h4>
+          <p>10 Besar Peserta pada Kompetisi Wirausaha Muda Syariah Indonesia Sharia Financial Olympiad (ISFO) 2025 yang diselenggarakan oleh OJK.</p>
+        </article>
+        <article class="card award">
+          <img class="card-img" src="assets/sertifikat/ojk-semifinalis.jpg" alt="Sertifikat Semifinalis Wirausaha Muda Syariah Nasional OJK" loading="lazy">
+          <span class="card-tag">Otoritas Jasa Keuangan &middot; 2025</span>
+          <h4>Semifinalis Bisnis Plan OJK (20 Besar)</h4>
+          <p>20 Besar Peserta pada Kompetisi Wirausaha Muda Syariah Indonesia Sharia Financial Olympiad (ISFO) 2025 yang diselenggarakan oleh OJK.</p>
+        </article>
+        <article class="card award">
+          <canvas class="card-img" data-pdf="assets/sertifikat/business-plan-nasional.pdf" role="img" aria-label="Sertifikat Kompetisi Business Plan Nasional"></canvas>
+          <span class="card-tag">Pemuda Internasional &middot; 2025</span>
+          <h4>Semifinalis Kompetisi Business Plan Nasional</h4>
+          <p>Semifinalis kompetisi nasional Business Plan yang diselenggarakan oleh Pemuda Internasional by PT. Ikutlomba Kreasi Media (30 Des 2025).</p>
+        </article>
+        <article class="card award">
+          <img class="card-img" src="assets/sertifikat/anri-sikn.jpg" alt="Sertifikat Praktik Kerja SIKN ANRI" loading="lazy">
+          <span class="card-tag">ANRI &amp; FKMSA Jatim &middot; 2025</span>
+          <h4>Praktik Kerja Sistem Informasi Kearsipan Nasional (SIKN)</h4>
+          <p>Peserta praktik kerja SIKN yang diselenggarakan oleh FKMSA Provinsi Jawa Timur bekerja sama dengan Arsip Nasional Republik Indonesia (Jan &ndash; Mar 2025).</p>
+        </article>
+        <article class="card award">
+          <img class="card-img" src="assets/sertifikat/bank-jatim-syariah.jpg" alt="Sertifikat PKL Bank Jatim Syariah" loading="lazy">
+          <span class="card-tag">Bank Jatim Syariah &middot; 2026</span>
+          <h4>Praktek Kerja Lapangan (Nilai Baik)</h4>
+          <p>Menyelesaikan Praktek Kerja Lapangan di Cabang Syariah Surabaya PT. Bank Pembangunan Daerah Jawa Timur Tbk dengan predikat Nilai Baik.</p>
+        </article>
+        <article class="card award">
+          <canvas class="card-img" data-pdf="assets/sertifikat/lkmm-td.pdf" role="img" aria-label="Sertifikat LKMM-TD"></canvas>
+          <span class="card-tag">Fakultas Vokasi Unair &middot; 2026</span>
+          <h4>LKMM-TD (Latihan Ketrampilan Manajemen Mahasiswa Tingkat Dasar)</h4>
+          <p>Peserta pelatihan manajemen dan kepemimpinan mahasiswa tingkat dasar Fakultas Vokasi Universitas Airlangga (13 Jun 2026).</p>
+        </article>
+        <article class="card award">
+          <canvas class="card-img" data-pdf="assets/sertifikat/heroes-campus-visit.pdf" role="img" aria-label="Sertifikat Studi Banding Heroes Campus Visit"></canvas>
+          <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2026</span>
+          <h4>Studi Banding Heroes Campus Visit</h4>
+          <p>Peserta studi banding bertema &ldquo;Empowering Future Leaders&rdquo; oleh Kementerian Hubungan Luar BEM Fakultas Vokasi Unair (27 Jun 2026).</p>
+        </article>
+        <article class="card award">
+          <span class="card-tag">2025</span>
+          <h4>Semi Finalis Business Plan Pemuda Internasional</h4>
+          <p>Kompetisi business plan tingkat internasional.</p>
+        </article>
+      </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="bg-paper px-6 pt-[110px] pb-[110px] text-card-ink">
+    <section id="contact" class="border-t border-slate-200 bg-paper px-6 pt-[110px] pb-[110px] text-card-ink">
       <h2 class="section-title">Contact</h2>
 
       <div class="mx-auto grid max-w-[980px] items-start gap-6 md:grid-cols-[1.3fr_1fr]">

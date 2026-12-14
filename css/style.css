@@ -137,58 +137,15 @@
     font-weight: 600;
   }
 
-  /* Tab kategori portofolio */
-  .tab {
-    padding: 11px 8px;
-    border-radius: 10px;
-    color: var(--card-muted);
-    font-size: 0.9rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s;
-  }
-  .tab:hover { background: #eef2fb; }
-  .tab[aria-selected="true"] { background: var(--brand); color: #fff; }
-
-  /* Panel carousel */
+  /* Daftar kartu: grid 1-3 kolom */
   .panel {
-    display: flex;
-    gap: 24px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    padding: 8px 4px 20px;
-    scrollbar-width: none;
-  }
-  .panel::-webkit-scrollbar { display: none; }
-
-  .carousel-btn {
-    position: absolute;
-    top: 50%;
-    z-index: 10;
     display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--brand);
-    color: #fff;
-    font-size: 1.35rem;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 8px 20px rgb(37 99 235 / 0.35);
-    transform: translateY(-50%);
-    transition: transform 0.2s, background-color 0.2s;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   }
-  .carousel-btn:hover { background: var(--brand-dark); transform: translateY(-50%) scale(1.08); }
-  .carousel-btn[data-dir="-1"] { left: -18px; }
-  .carousel-btn[data-dir="1"] { right: -18px; }
 
   /* Kartu portofolio */
   .card {
-    flex: 0 0 calc((100% - 48px) / 3);
-    min-width: 280px;
-    scroll-snap-align: start;
     padding: 26px 24px;
     border-top: 4px solid var(--brand);
     border-radius: 16px;
@@ -241,7 +198,6 @@
 
   @media (max-width: 640px) {
     .nav-link { padding: 7px 12px; font-size: 0.8rem; }
-    .tab { font-size: 0.8rem; }
   }
 }
 
@@ -284,6 +240,18 @@
     height: 24px;
     border-radius: 12px 12px 0 0;
     background: #2a3142;
+  }
+  .folder-back { background: linear-gradient(180deg, #2a3142, #151a26); }
+  .folder-front {
+    background: linear-gradient(180deg, rgb(60 68 88 / 0.92), rgb(18 22 33 / 0.97));
+    transition: background 0.25s;
+  }
+  .folder[aria-selected="true"] .folder-front {
+    background: linear-gradient(180deg, rgb(59 130 246 / 0.95), rgb(29 78 216 / 0.98));
+  }
+  .folder[aria-selected="true"] .folder-back,
+  .folder[aria-selected="true"] .folder-back::before {
+    background: #1e3a8a;
   }
   .folder-docs img {
     position: absolute;

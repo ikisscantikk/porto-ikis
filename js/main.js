@@ -1,4 +1,5 @@
 // Semua interaksi halaman portofolio.
+// Setiap fitur hanya berjalan jika elemennya ada di halaman.
 
 const EMAIL = "balqis.salimah.humairoh-2024@vokasi.unair.ac.id";
 
@@ -113,7 +114,7 @@ function initContactForm() {
   });
 }
 
-/* ---------- Tab kategori portofolio ---------- */
+/* ---------- Folder = tab kategori portofolio ---------- */
 function initTabs() {
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   if (!tabs.length) return;
@@ -138,26 +139,13 @@ function initTabs() {
     });
   });
 
-  show(tabs[0].dataset.tab);
-
-  // Klik folder: pilih tab yang sesuai, lalu link-nya menggulir ke daftar (#karya).
-  document.querySelectorAll(".folder[data-tab]").forEach((folder) =>
-    folder.addEventListener("click", () => show(folder.dataset.tab)),
-  );
-}
-
-/* ---------- Tombol geser carousel ---------- */
-function initCarousel() {
-  const carousel = document.getElementById("carousel");
-  if (!carousel) return;
-
-  carousel.querySelectorAll(".carousel-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const panel = carousel.querySelector(".panel:not([hidden])");
-      if (!panel) return;
-      panel.scrollBy({ left: Number(btn.dataset.dir) * Math.max(300, panel.clientWidth * 0.8), behavior: "smooth" });
-    });
+  // Angka di folder dihitung otomatis dari jumlah kartu di panelnya.
+  document.querySelectorAll("[data-count]").forEach((el) => {
+    const panel = document.getElementById(`panel-${el.dataset.count}`);
+    if (panel) el.textContent = panel.querySelectorAll(".card").length;
   });
+
+  show(tabs[0].dataset.tab);
 }
 
 /* ---------- Modal detail ---------- */
@@ -222,6 +210,5 @@ initNavSpy();
 initPortfolioZoom();
 initContactForm();
 initTabs();
-initCarousel();
 initModals();
 renderPdfThumbnails();

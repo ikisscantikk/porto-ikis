@@ -14,9 +14,9 @@ Untuk online, upload seluruh folder apa adanya (GitHub Pages, Netlify, dll.).
 ## Struktur
 
 ```
-index.html        Home, About, Portfolio (folder + zoom), daftar portofolio (tab + carousel), Contact
+index.html        Home → About → transisi zoom → Portfolio (folder + kartu) → Contact
 css/style.css     Warna, class yang dipakai berulang (card, btn, tab, ...) & efek khusus
-js/main.js        Semua interaksi (zoom saat scroll, tab, carousel, modal, form)
+js/main.js        Semua interaksi (zoom saat scroll, folder/tab, modal, form)
 assets/
   images/         Foto profil
   files/          CV (PDF)
@@ -28,7 +28,7 @@ Warna cukup diubah di bagian `:root` pada `css/style.css`.
 
 ## Menambah item portofolio
 
-Salin satu `<article class="card">` di bagian `#karya` pada `index.html` ke panel yang sesuai
+Salin satu `<article class="card">` di bagian `#portfolio` pada `index.html` ke panel yang sesuai
 (`card award` untuk pencapaian). Thumbnail bisa berupa `<img class="card-img">`
 atau sertifikat PDF lewat `<canvas class="card-img" data-pdf="assets/sertifikat/nama.pdf">`.
-Jangan lupa memperbarui angka pada folder di bagian Portfolio.
+Angka pada folder dihitung otomatis dari jumlah kartu.
