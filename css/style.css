@@ -602,7 +602,18 @@
     to { opacity: 1; transform: none; }
   }
 
-  /* Foto profil: memudar ke bawah + "senter" yang menampilkan foto kedua */
+  /* Muncul saat di-scroll. js/main.js memberi [data-reveal] lalu .is-revealed
+     saat elemen masuk layar; setelah selesai atribut dilepas agar efek
+     hover bawaan elemen kembali normal. Tanpa JS semua tetap terlihat. */
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+  }
+  .reveal-ready [data-reveal].is-revealed { opacity: 1; transform: none; }
+
   /* Foto About: kartu miring 3D mengikuti kursor (diatur js/main.js lewat
      --rx, --ry = sudut miring dan --mx, --my = posisi kursor dalam persen). */
   .photo-stage { perspective: 1000px; }

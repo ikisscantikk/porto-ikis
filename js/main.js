@@ -279,3 +279,67 @@ initNavSpy();
 initContactForm();
 initTabs();
 initModals();
+initReveal();
+
+/* ---------- Muncul saat di-scroll ----------
+   Elemen dipilih lewat selektor di bawah (tidak perlu menandai HTML satu per satu).
+   Elemen bersaudara dalam satu kelompok muncul berurutan dengan jeda kecil. */
+function initReveal() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+
+  const SELECTORS = [
+    ".section > .sec-bar",
+    ".sec-head",
+    "#photo-stage",
+    "#photo-stage + div",
+    "#about .wrap.mt-20 > div",
+    ".marquee",
+    ".pf-stage",
+    ".pf-tabs",
+    ".panel > .card",
+    ".contact-panel",
+    ".site-footer .wrap > *",
+    ".site-footer > .sec-bar",
+    // .footer-word sengaja tidak ikut: di HP tingginya kecil dan terpotong tepi footer,
+    // sehingga tidak pernah dianggap "terlihat" dan tetap transparan.
+  ];
+  const STEP = 0.09; // detik jeda antar elemen bersaudara
+  const MAX_STEPS = 5;
+
+  const items = document.querySelectorAll(SELECTORS.join(","));
+  if (!items.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.classList.add("is-revealed");
+        observer.unobserve(el);
+        // Setelah animasi selesai, lepas penanda agar transisi/hover asli elemen berlaku lagi.
+        const done = (e) => {
+          if (e.target !== el || e.propertyName !== "transform") return;
+          el.removeEventListener("transitionend", done);
+          el.removeAttribute("data-reveal");
+          el.classList.remove("is-revealed");
+          el.style.removeProperty("--reveal-delay");
+        };
+        el.addEventListener("transitionend", done);
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+  );
+
+  items.forEach((el) => {
+    // Urutan di antara saudara yang juga ikut animasi -> jeda bertahap.
+    let index = 0;
+    for (let sib = el.previousElementSibling; sib; sib = sib.previousElementSibling) {
+      if (sib.hasAttribute("data-reveal")) index++;
+    }
+    el.setAttribute("data-reveal", "");
+    if (index) el.style.setProperty("--reveal-delay", `${(Math.min(index, MAX_STEPS) * STEP).toFixed(2)}s`);
+    observer.observe(el);
+  });
+
+  document.documentElement.classList.add("reveal-ready");
+}
