@@ -3,6 +3,27 @@
 
 const EMAIL = "balqis.salimah.humairoh-2024@vokasi.unair.ac.id";
 
+/* ---------- Hero: isi dinding gambar bergulir ----------
+   Daftar gambar ditulis dua kali supaya animasi bisa berputar tanpa putus. */
+function initHeroWalls() {
+  // Dinding disembunyikan di layar kecil: jangan unduh gambarnya sampai layar cukup lebar.
+  const wide = window.matchMedia("(min-width: 768px)");
+  if (!wide.matches) {
+    wide.addEventListener("change", initHeroWalls, { once: true });
+    return;
+  }
+  document.querySelectorAll(".hero-col[data-images]:empty").forEach((col) => {
+    const files = col.dataset.images.split(",").map((f) => f.trim());
+    [...files, ...files].forEach((file) => {
+      const img = document.createElement("img");
+      img.src = `assets/sertifikat/${file}`;
+      img.alt = "";
+      img.decoding = "async";
+      col.appendChild(img);
+    });
+  });
+}
+
 /* ---------- Foto profil: "senter" mengikuti kursor ---------- */
 function initHeroPhoto() {
   const photo = document.getElementById("hero-photo");
@@ -205,6 +226,7 @@ function renderPdfThumbnails() {
   });
 }
 
+initHeroWalls();
 initHeroPhoto();
 initNavSpy();
 initPortfolioZoom();

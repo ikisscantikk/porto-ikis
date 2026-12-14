@@ -211,6 +211,55 @@
     background-size: 600px 600px;
   }
 
+  /* Hero: dua dinding gambar bergulir yang miring ke dalam seperti lorong */
+  .hero { perspective: 1100px; }
+  .hero-wall {
+    position: absolute;
+    top: -12%;
+    bottom: -12%;
+    width: min(30vw, 440px);
+    display: flex;
+    gap: 14px;
+    padding: 0 14px;
+    transform-style: preserve-3d;
+    /* gambar memudar ke arah tengah dan ke atas/bawah */
+    mask-image:
+      linear-gradient(to var(--fade-to), #000 45%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .hero-wall-left {
+    left: 0;
+    --fade-to: right;
+    transform-origin: left center;
+    transform: rotateY(38deg);
+  }
+  .hero-wall-right {
+    right: 0;
+    --fade-to: left;
+    transform-origin: right center;
+    transform: rotateY(-38deg);
+  }
+  .hero-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: hero-roll 40s linear infinite;
+  }
+  .hero-col-reverse { animation-direction: reverse; animation-duration: 48s; }
+  .hero-col img {
+    width: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 6px 18px rgb(15 23 42 / 0.18);
+  }
+  /* Isi kolom diduplikasi dua kali, jadi geser -50% (+ setengah gap) = putaran mulus */
+  @keyframes hero-roll {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-50% - 7px)); }
+  }
+
   /* Judul "Welcome" muncul dari bawah */
   .rise { animation: rise 0.9s ease-out both; }
   @keyframes rise {

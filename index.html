@@ -39,16 +39,51 @@
 
   <main>
 
-    <!-- HOME -->
-    <section id="home" class="relative grid min-h-svh place-content-center overflow-hidden bg-linear-to-b from-[#0a1a3a] via-[#060d1f] via-55% to-ink px-6 pt-30 pb-20 text-center">
-      <div class="absolute inset-x-[-10%] -bottom-[35%] h-[70%] bg-[radial-gradient(ellipse_at_30%_100%,rgba(59,130,246,0.55),transparent_60%),radial-gradient(ellipse_at_75%_100%,rgba(236,72,153,0.28),transparent_60%)] blur-[30px]" aria-hidden="true"></div>
-      <h1 class="relative rise text-[clamp(2.6rem,9vw,6.5rem)] leading-[1.02] font-extrabold tracking-[-0.03em] text-white uppercase">Welcome<br>to my portfolio</h1>
-      <p class="relative mt-[22px] font-medium text-[#b9c6e0]">Balqis Salimah Humairoh &middot; Kearsipan dan Informasi Digital</p>
-      <div class="relative mt-8 flex flex-wrap justify-center gap-3">
-        <a href="#portfolio" class="btn">Lihat Portofolio</a>
-        <a href="#contact" class="btn bg-white/10! hover:bg-white/20!">Hubungi Saya</a>
+    <!-- HOME: hero dengan dinding gambar bergulir di kiri & kanan -->
+    <section id="home" class="hero relative grid min-h-svh place-items-center overflow-hidden bg-white px-6 pt-28 pb-24 text-center text-card-ink">
+      <!-- Dinding gambar (dekorasi, diisi oleh js/main.js) -->
+      <div class="hero-wall hero-wall-left max-md:hidden" aria-hidden="true">
+        <div class="hero-col" data-images="aye-2.jpg,ojk-finalis.jpg,sambang-desa.jpg,aye-4.jpg,anri-sikn.jpg"></div>
+        <div class="hero-col hero-col-reverse" data-images="vokspreneur.jpg,aye-1.jpg,bank-jatim-syariah.jpg,aye-3.jpg,skora-sekolah-rakyat.jpg"></div>
       </div>
-      <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-[0.82rem] text-[#9fb0d0] no-underline hover:text-white">Scroll untuk mengenal saya &darr;</a>
+      <div class="hero-wall hero-wall-right max-md:hidden" aria-hidden="true">
+        <div class="hero-col hero-col-reverse" data-images="ojk-semifinalis.jpg,aye-3.jpg,skora-sekolah-rakyat.jpg,aye-2.jpg,vokspreneur.jpg"></div>
+        <div class="hero-col" data-images="anri-sikn.jpg,aye-4.jpg,sambang-desa.jpg,ojk-finalis.jpg,aye-1.jpg"></div>
+      </div>
+
+      <div class="rise relative z-10 flex max-w-[640px] flex-col items-center">
+        <img src="assets/images/avatar.webp" alt="Foto Balqis Salimah Humairoh" width="96" height="96" class="size-20 rounded-full object-cover shadow-[0_8px_24px_rgba(37,99,235,0.25)] ring-4 ring-white sm:size-24">
+
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-sm font-semibold">
+          <span>Balqis Salimah Humairoh</span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[0.7rem] font-medium text-slate-600">
+            <span class="relative flex size-2">
+              <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
+              <span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span>
+            </span>
+            Terbuka untuk kolaborasi
+          </span>
+        </div>
+
+        <h1 class="mt-5 text-[clamp(2.4rem,6vw,4.25rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-slate-900">
+          Arsiparis digital<br>&amp; pemimpin muda
+        </h1>
+
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a href="#portfolio" class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white no-underline shadow-[0_6px_16px_rgba(15,23,42,0.25)] transition hover:-translate-y-px hover:bg-slate-800">
+            <span class="size-2 rounded-full bg-amber-400" aria-hidden="true"></span>
+            Lihat Portofolio
+          </a>
+          <a href="#contact" class="group inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 no-underline transition hover:-translate-y-px hover:border-slate-300">
+            Hubungi Saya
+            <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <p class="mt-5 font-mono text-xs text-slate-500">Kearsipan &amp; Informasi Digital &middot; Universitas Airlangga</p>
+      </div>
+
+      <a href="#about" class="absolute bottom-7 left-1/2 z-10 -translate-x-1/2 text-xs font-medium text-slate-400 no-underline hover:text-slate-700">Scroll untuk mengenal saya &darr;</a>
     </section>
 
     <!-- ABOUT -->
