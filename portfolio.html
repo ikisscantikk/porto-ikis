@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio | Balqis Salimah Humairoh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="background:#f8fafc;">
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="index.html#home" class="nav-link">Home</a>
+      <a href="index.html#about" class="nav-link">About</a>
+      <a href="portfolio.html" class="nav-link active">Portfolio</a>
+      <a href="index.html#contact" class="nav-link">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="portfolio" style="padding-top:110px; min-height:100vh;">
+      <!-- Tabs -->
+      <div class="tabs" role="tablist" aria-label="Kategori portofolio">
+        <button class="tab active" role="tab" data-tab="organisasi" aria-selected="true">Organisasi</button>
+        <button class="tab" role="tab" data-tab="kepanitiaan" aria-selected="false">Kepanitiaan</button>
+        <button class="tab" role="tab" data-tab="pencapaian" aria-selected="false">Pencapaian</button>
+      </div>
+
+      <!-- Organisasi -->
+      <div class="panel active" id="panel-organisasi" role="tabpanel">
+        <article class="card">
+          <span class="card-tag">HIMA Kearsipan dan Informasi Digital Unair &middot; 2025</span>
+          <h4>Bendahara Program Studi</h4>
+          <p>Mengelola administrasi dan kelancaran arus kas serta menyusun laporan keuangan yang transparan.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">HIMA Kearsipan dan Informasi Digital Unair &middot; 2025</span>
+          <h4>Staff Ilmu &amp; Prestasi</h4>
+          <p>Mendukung kegiatan akademik dan pengembangan prestasi mahasiswa program studi kearsipan.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2026</span>
+          <h4>Menteri Ekonomi Kreatif</h4>
+          <p>Memimpin departemen dalam program kewirausahaan mahasiswa dan mengelola bisnis F&amp;B.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2025</span>
+          <h4>Staff Pengmas &amp; Pariwisata</h4>
+          <p>Mendukung pelaksanaan program sosial dan pendidikan masyarakat.</p>
+        </article>
+      </div>
+
+      <!-- Kepanitiaan -->
+      <div class="panel" id="panel-kepanitiaan" role="tabpanel" hidden>
+        <article class="card">
+          <canvas class="card-img pdf-thumb" data-pdf="sertifikat/ekspedisi-vokasi.pdf" aria-label="Sertifikat Steering Committee Lomba Business Plan Nasional"></canvas>
+          <span class="card-tag">2026</span>
+          <h4>Steering Committee Lomba Business Plan Nasional</h4>
+          <p>Memberikan arahan strategis dan mengawasi seluruh tahapan lomba tingkat nasional (Ekspedisi Vokasi 2026).</p>
+        </article>
+        <article class="card">
+          <img class="card-img" src="sertifikat/vokspreneur.jpg" alt="Sertifikat Steering Committee Vokspreneur 2026">
+          <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2026</span>
+          <h4>Steering Committee Vokspreneur 2026</h4>
+          <p>Mengawasi dan mengarahkan program inkubasi bisnis mahasiswa melalui Bootcamp, mentoring kewirausahaan, dan bazar sebagai wadah praktik bisnis.</p>
+        </article>
+        <article class="card">
+          <img class="card-img" src="sertifikat/sambang-desa.jpg" alt="Sertifikat Panitia Sambang Desa">
+          <span class="card-tag">2025</span>
+          <h4>Wakil Ketua Pelaksana Sambang Desa</h4>
+          <p>Mengkoordinasikan tim dan menyusun strategi program pengabdian di Desa Tambaksari, Kec. Purwodadi, Kab. Pasuruan.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">2025</span>
+          <h4>Master of Ceremony PKKMB Universitas Airlangga</h4>
+          <p>Memandu rangkaian acara penerimaan mahasiswa baru tingkat universitas.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">2025</span>
+          <h4>Koordinator Acara Airlangga Record and Library Conference</h4>
+          <p>Mengkoordinasikan perencanaan dan pelaksanaan AIRLC 5.0, mulai dari penyusunan rundown, koordinasi narasumber dan moderator, hingga memastikan konferensi internasional berjalan lancar.</p>
+        </article>
+        <article class="card">
+          <img class="card-img" src="sertifikat/skora-sekolah-rakyat.jpg" alt="Sertifikat Koordinator Tendik Sekolah Rakyat">
+          <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2025</span>
+          <h4>Koordinator Tendik Sekolah Rakyat</h4>
+          <p>Berperan sebagai koordinator tenaga pendidik pada kegiatan pengabdian masyarakat Skora &ldquo;Sekolah Rakyat&rdquo; Kementerian Pengmas &amp; Pariwisata BEM Fakultas Vokasi Unair (31 Okt &ndash; 2 Nov 2025).</p>
+        </article>
+        <article class="card">
+          <canvas class="card-img pdf-thumb" data-pdf="sertifikat/seminar-berdikari.pdf" aria-label="Sertifikat Koordinator Konsumsi Seminar Berdikari"></canvas>
+          <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2025</span>
+          <h4>Koordinator Konsumsi Seminar Berdikari</h4>
+          <p>Koordinator konsumsi seminar &ldquo;Bekal Kompetensi yang Ideal untuk Menuju Kesiapan Dunia Profesional&rdquo; oleh Kementerian Dalam Negeri BEM Fakultas Vokasi Unair (24 Agu 2025).</p>
+        </article>
+      </div>
+
+      <!-- Pencapaian -->
+      <div class="panel" id="panel-pencapaian" role="tabpanel" hidden>
+        <article class="card award">
+          <canvas class="card-img pdf-thumb" data-pdf="sertifikat/aye-bisnis-terpilih.pdf" aria-label="Sertifikat Awardee Airlangga Young Entrepreneur"></canvas>
+          <span class="card-tag">DPKKA Unair &middot; 2025 &middot; 30 SKP</span>
+          <h4>Awardee Airlangga Young Entrepreneur (Bisnis Terpilih)</h4>
+          <p>Peserta dengan Bisnis Terpilih dalam rangkaian program Airlangga Young Entrepreneur (AYE) 2025 tingkat Universitas Airlangga.</p>
+          <button type="button" class="btn btn-primary btn-detail" data-modal="modal-aye">Detail &rarr;</button>
+        </article>
+        <article class="card award">
+          <canvas class="card-img pdf-thumb" data-pdf="sertifikat/aye-expo.pdf" aria-label="Sertifikat Pameran Kewirausahaan AYE EXPO"></canvas>
+          <span class="card-tag">DPKKA Unair &middot; 2025 &middot; 10 SKP</span>
+          <h4>Peserta Pameran Kewirausahaan AYE EXPO</h4>
+          <p>Berpartisipasi dalam Pameran Kewirausahaan AYE EXPO program Airlangga Young Entrepreneur di Balai Pemuda, Surabaya.</p>
+        </article>
+        <article class="card award">
+          <img class="card-img" src="sertifikat/ojk-finalis.jpg" alt="Sertifikat Finalis Wirausaha Muda Syariah Nasional OJK">
+          <span class="card-tag">Otoritas Jasa Keuangan &middot; 2025</span>
+          <h4>Finalis Wirausaha Muda Syariah Nasional (10 Besar)</h4>
+          <p>10 Besar Peserta pada Kompetisi Wirausaha Muda Syariah Indonesia Sharia Financial Olympiad (ISFO) 2025 yang diselenggarakan oleh OJK.</p>
+        </article>
+        <article class="card award">
+          <img class="card-img" src="sertifikat/ojk-semifinalis.jpg" alt="Sertifikat Semifinalis Wirausaha Muda Syariah Nasional OJK">
+          <span class="card-tag">Otoritas Jasa Keuangan &middot; 2025</span>
+          <h4>Semifinalis Bisnis Plan OJK (20 Besar)</h4>
+          <p>20 Besar Peserta pada Kompetisi Wirausaha Muda Syariah Indonesia Sharia Financial Olympiad (ISFO) 2025 yang diselenggarakan oleh OJK.</p>
+        </article>
+        <article class="card award">
+          <canvas class="card-img pdf-thumb" data-pdf="sertifikat/business-plan-nasional.pdf" aria-label="Sertifikat Kompetisi Business Plan Nasional"></canvas>
+          <span class="card-tag">Pemuda Internasional &middot; 2025</span>
+          <h4>Semifinalis Kompetisi Business Plan Nasional</h4>
+          <p>Semifinalis kompetisi nasional Business Plan yang diselenggarakan oleh Pemuda Internasional by PT. Ikutlomba Kreasi Media (30 Des 2025).</p>
+        </article>
+        <article class="card award">
+          <img class="card-img" src="sertifikat/anri-sikn.jpg" alt="Sertifikat Praktik Kerja SIKN ANRI">
+          <span class="card-tag">ANRI &amp; FKMSA Jatim &middot; 2025</span>
+          <h4>Praktik Kerja Sistem Informasi Kearsipan Nasional (SIKN)</h4>
+          <p>Peserta praktik kerja SIKN yang diselenggarakan oleh FKMSA Provinsi Jawa Timur bekerja sama dengan Arsip Nasional Republik Indonesia (Jan &ndash; Mar 2025).</p>
+        </article>
+        <article class="card award">
+          <img class="card-img" src="sertifikat/bank-jatim-syariah.jpg" alt="Sertifikat PKL Bank Jatim Syariah">
+          <span class="card-tag">Bank Jatim Syariah &middot; 2026</span>
+          <h4>Praktek Kerja Lapangan (Nilai Baik)</h4>
+          <p>Menyelesaikan Praktek Kerja Lapangan di Cabang Syariah Surabaya PT. Bank Pembangunan Daerah Jawa Timur Tbk dengan predikat Nilai Baik.</p>
+        </article>
+        <article class="card award">
+          <canvas class="card-img pdf-thumb" data-pdf="sertifikat/lkmm-td.pdf" aria-label="Sertifikat LKMM-TD"></canvas>
+          <span class="card-tag">Fakultas Vokasi Unair &middot; 2026</span>
+          <h4>LKMM-TD (Latihan Ketrampilan Manajemen Mahasiswa Tingkat Dasar)</h4>
+          <p>Peserta pelatihan manajemen dan kepemimpinan mahasiswa tingkat dasar Fakultas Vokasi Universitas Airlangga (13 Jun 2026).</p>
+        </article>
+        <article class="card award">
+          <canvas class="card-img pdf-thumb" data-pdf="sertifikat/heroes-campus-visit.pdf" aria-label="Sertifikat Studi Banding Heroes Campus Visit"></canvas>
+          <span class="card-tag">BEM Fakultas Vokasi Unair &middot; 2026</span>
+          <h4>Studi Banding Heroes Campus Visit</h4>
+          <p>Peserta studi banding bertema &ldquo;Empowering Future Leaders&rdquo; oleh Kementerian Hubungan Luar BEM Fakultas Vokasi Unair (27 Jun 2026).</p>
+        </article>
+        <article class="card award">
+          <span class="card-tag">2025</span>
+          <h4>Semi Finalis Business Plan Pemuda Internasional</h4>
+          <p>Kompetisi business plan tingkat internasional.</p>
+        </article>
+      </div>
+
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modal-aye" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-aye-title">
+      <button type="button" class="modal-close" aria-label="Tutup">&times;</button>
+      <span class="modal-badge">DPKKA Universitas Airlangga &middot; 2025 &middot; 30 SKP</span>
+      <h3 id="modal-aye-title">Awardee Airlangga Young Entrepreneur</h3>
+      <div class="modal-steps" aria-label="Tahapan program">
+        <span>Bootcamp</span>
+        <span>Mentoring</span>
+        <span>Penilaian Pitching</span>
+        <span>Expo</span>
+        <span>Awarding</span>
+      </div>
+      <p class="modal-caption">
+        Program inkubasi dan kompetisi kewirausahaan mahasiswa tingkat Universitas Airlangga yang
+        berlangsung selama <strong>3 bulan</strong> secara intensif. Dimulai dari tahap <em>bootcamp</em>
+        untuk mematangkan model bisnis, dilanjutkan dengan sesi <em>mentoring</em> bersama praktisi,
+        penilaian <em>pitching</em> di hadapan dewan juri, pameran produk pada ajang <strong>AYE Expo</strong>
+        di Balai Pemuda Surabaya, hingga malam puncak <em>awarding</em> sebagai salah satu
+        <strong>Awardee dengan Bisnis Terpilih</strong>.
+      </p>
+      <div class="modal-gallery">
+        <figure class="modal-photo">
+          <img src="sertifikat/aye-1.jpg" alt="Awardee AYE 2025">
+          <figcaption>Momen Awarding AYE 2025</figcaption>
+        </figure>
+        <figure class="modal-photo">
+          <img src="sertifikat/aye-2.jpg" alt="Kegiatan Mindpreneur AYE 2025">
+          <figcaption>Sesi Bootcamp &amp; Mindpreneur</figcaption>
+        </figure>
+        <figure class="modal-photo">
+          <img src="sertifikat/aye-3.jpg" alt="Sesi Mentoring dan Diskusi AYE 2025">
+          <figcaption>Mentoring &amp; Diskusi Bisnis</figcaption>
+        </figure>
+        <figure class="modal-photo">
+          <img src="sertifikat/aye-4.jpg" alt="Pemaparan Practical Entrepreneur AYE 2025">
+          <figcaption>Pitching &amp; Practical Entrepreneur</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      document.querySelectorAll("canvas.pdf-thumb").forEach(async (canvas) => {
+        try {
+          const pdf = await pdfjsLib.getDocument(canvas.dataset.pdf).promise;
+          const page = await pdf.getPage(1);
+          const viewport = page.getViewport({ scale: 1.5 });
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+        } catch (e) { console.error(e); }
+      });
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
