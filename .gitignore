@@ -4,3 +4,7 @@ Thumbs.db
 
 .vercel
 .env*
+
+# Video mockup & arsip lokal (file besar, tidak perlu di repo)
+mockup/
+porto.zip
