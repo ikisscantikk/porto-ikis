@@ -3,8 +3,25 @@
 
 const EMAIL = "balqis.salimah.humairoh-2024@vokasi.unair.ac.id";
 
-/* ---------- Hero: isi dinding gambar bergulir ----------
-   Animasi menggeser kolom tepat satu set lalu mengulang, jadi putarannya tidak terputus. */
+/* ---------- Hero: dinding gambar bergulir tanpa henti ----------
+   Satu set gambar ditulis dua kali dan animasi menggeser kolom tepat satu set,
+   jadi akhir putaran sama persis dengan awalnya (infinite loop tanpa loncatan).
+   Ukuran tiap gambar sudah diketahui (width/height), sehingga tinggi kolom
+   sudah benar sejak awal walau gambar belum selesai diunduh. */
+const HERO_IMAGES = {
+  "anri-sikn": [640, 452],
+  "aye-1": [414, 552],
+  "aye-2": [576, 1024],
+  "aye-3": [640, 853],
+  "aye-4": [576, 1024],
+  "bank-jatim-syariah": [640, 461],
+  "ojk-finalis": [640, 360],
+  "ojk-semifinalis": [640, 360],
+  "sambang-desa": [640, 452],
+  "skora-sekolah-rakyat": [640, 452],
+  "vokspreneur": [640, 452],
+};
+
 function initHeroWalls() {
   // Dinding disembunyikan di layar kecil: jangan unduh gambarnya sampai layar cukup lebar.
   const wide = window.matchMedia("(min-width: 768px)");
@@ -12,44 +29,76 @@ function initHeroWalls() {
     wide.addEventListener("change", initHeroWalls, { once: true });
     return;
   }
+
   document.querySelectorAll(".hero-col[data-images]:empty").forEach((col) => {
-    let set = col.dataset.images.split(",").map((f) => f.trim());
+    let set = col.dataset.images.split(",").map((f) => f.trim()).filter((f) => HERO_IMAGES[f]);
     // Satu set harus lebih tinggi dari layar agar tidak ada celah kosong saat berputar.
     while (set.length < 10) set = [...set, ...set];
-    // Set ditulis dua kali: saat set pertama habis tergulir, set kedua tepat di posisi awal.
-    [...set, ...set].forEach((file) => {
-      const img = document.createElement("img");
-      img.src = `assets/sertifikat/${file}`;
+
+    const fragment = document.createDocumentFragment();
+    [...set, ...set].forEach((name) => {
+      const [w, h] = HERO_IMAGES[name];
+      const img = new Image(w, h);
+      img.src = `assets/thumbs/${name}.webp`;
       img.alt = "";
       img.decoding = "async";
-      col.appendChild(img);
+      fragment.appendChild(img);
     });
+    col.appendChild(fragment);
+  });
+
+  // Hentikan animasi saat hero tidak terlihat supaya tidak membebani CPU/GPU.
+  const hero = document.getElementById("home");
+  if (hero) {
+    new IntersectionObserver(([entry]) => hero.classList.toggle("is-paused", !entry.isIntersecting)).observe(hero);
+  }
+}
+
+/* ---------- Pita skill bergulir ----------
+   Daftar diduplikasi sekali; animasi menggeser -50% (tepat satu daftar),
+   jadi putarannya menyambung tanpa putus. */
+function initMarquee() {
+  document.querySelectorAll(".marquee-track").forEach((track) => {
+    const list = track.querySelector(".marquee-list");
+    if (!list || track.children.length > 1) return;
+    const copy = list.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    track.appendChild(copy);
   });
 }
 
-/* ---------- Foto profil: "senter" mengikuti kursor ---------- */
+/* ---------- Foto About: kartu miring 3D mengikuti kursor ----------
+   Hanya untuk mouse; di layar sentuh dan "kurangi animasi" foto tetap diam. */
 function initHeroPhoto() {
-  const photo = document.getElementById("hero-photo");
-  if (!photo) return;
+  const stage = document.getElementById("photo-stage");
+  if (!stage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const move = (clientX, clientY) => {
-    const rect = photo.getBoundingClientRect();
-    photo.style.setProperty("--mx", `${(((clientX - rect.left) / rect.width) * 100).toFixed(2)}%`);
-    photo.style.setProperty("--my", `${(((clientY - rect.top) / rect.height) * 100).toFixed(2)}%`);
-  };
+  const MAX_TILT = 12; // derajat
+  let frame = 0;
 
-  photo.addEventListener("mousemove", (e) => move(e.clientX, e.clientY));
-  photo.addEventListener(
-    "touchmove",
-    (e) => {
-      const touch = e.touches[0];
-      if (!touch) return;
-      photo.classList.add("is-hover");
-      move(touch.clientX, touch.clientY);
-    },
-    { passive: true },
-  );
-  photo.addEventListener("touchend", () => photo.classList.remove("is-hover"));
+  stage.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const rect = stage.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width; // 0..1
+      const y = (e.clientY - rect.top) / rect.height;
+      stage.classList.add("is-active");
+      stage.style.setProperty("--ry", `${((x - 0.5) * 2 * MAX_TILT).toFixed(2)}deg`);
+      stage.style.setProperty("--rx", `${((0.5 - y) * 2 * MAX_TILT).toFixed(2)}deg`);
+      stage.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+      stage.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+      stage.style.setProperty("--px", `${((0.5 - x) * 16).toFixed(1)}px`);
+      stage.style.setProperty("--py", `${((0.5 - y) * 16).toFixed(1)}px`);
+    });
+  });
+
+  stage.addEventListener("pointerleave", () => {
+    cancelAnimationFrame(frame);
+    stage.classList.remove("is-active");
+    stage.style.setProperty("--rx", "0deg");
+    stage.style.setProperty("--ry", "0deg");
+  });
 }
 
 /* ---------- Navbar: tandai seksi yang sedang terlihat ---------- */
@@ -71,42 +120,6 @@ function initNavSpy() {
     { rootMargin: "-45% 0px -50% 0px" },
   );
   sections.forEach((s) => observer.observe(s));
-}
-
-/* ---------- Zoom "PORTFOLIO" mengikuti scroll ----------
-   Teks membesar sesuai posisi scroll di dalam #zoom-stage sampai menutupi layar,
-   lalu bagian daftar portofolio di bawahnya muncul. Scroll ke atas membalik zoom. */
-function initPortfolioZoom() {
-  const stage = document.getElementById("zoom-stage");
-  const word = document.getElementById("zoom-word");
-  if (!stage || !word) return;
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const MAX_SCALE = 60;
-
-  const update = () => {
-    const distance = stage.offsetHeight - window.innerHeight;
-    // p = 0 saat stage baru menempel di atas layar, 1 saat sampai ujung stage.
-    const p = Math.min(1, Math.max(0, -stage.getBoundingClientRect().top / distance));
-    // Pelan di awal, makin cepat di akhir (kurva kubik).
-    const scale = reduceMotion ? 1 : 1 + Math.pow(p, 3) * MAX_SCALE;
-    stage.style.setProperty("--p", p.toFixed(4));
-    word.style.setProperty("--scale", scale.toFixed(3));
-  };
-
-  let ticking = false;
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      update();
-      ticking = false;
-    });
-  };
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  update();
 }
 
 /* ---------- Form kontak: buka aplikasi email dengan pesan terisi ---------- */
@@ -138,10 +151,15 @@ function initContactForm() {
   });
 }
 
-/* ---------- Folder = tab kategori portofolio ---------- */
+/* ---------- Kategori portofolio: pil tab + tumpukan folder ----------
+   Pil (role="tab") adalah kontrol utama. Folder berwarna ikut berubah dan
+   juga bisa diklik dengan mouse sebagai jalan pintas. */
 function initTabs() {
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   if (!tabs.length) return;
+  const folders = [...document.querySelectorAll(".pf-folder[data-tab]")];
+  const activeCount = document.querySelector("[data-active-count]");
+  const countOf = (name) => document.querySelectorAll(`#panel-${name} .card`).length;
 
   const show = (name) => {
     tabs.forEach((tab) => {
@@ -150,7 +168,42 @@ function initTabs() {
       tab.tabIndex = on ? 0 : -1;
       document.getElementById(tab.getAttribute("aria-controls")).hidden = !on;
     });
+    folders.forEach((f) => f.toggleAttribute("data-active", f.dataset.tab === name));
+    if (activeCount) activeCount.textContent = `${String(countOf(name)).padStart(2, "0")} item`;
+    // Ganti kategori = kembali ke tampilan ringkas.
+    document.querySelectorAll(".panel.is-expanded").forEach((p) => p.classList.remove("is-expanded"));
+    updateShowAll();
   };
+
+  // ----- Tombol "Lihat semua" -----
+  // Batas kartu harus sama dengan aturan nth-child di css/style.css.
+  const showAll = document.getElementById("show-all");
+  const wide = window.matchMedia("(min-width: 640px)");
+  const activePanel = () => document.querySelector('.panel[role="tabpanel"]:not([hidden])');
+
+  function updateShowAll() {
+    const panel = activePanel();
+    if (!showAll || !panel) return;
+    const total = panel.querySelectorAll(".card").length;
+    const limit = wide.matches ? 6 : 3;
+    const expanded = panel.classList.contains("is-expanded");
+    showAll.hidden = total <= limit;
+    showAll.setAttribute("aria-controls", panel.id);
+    showAll.setAttribute("aria-expanded", String(expanded));
+    showAll.textContent = expanded ? "Tampilkan lebih sedikit" : `Lihat semua (${total})`;
+  }
+
+  if (showAll) {
+    showAll.addEventListener("click", () => {
+      const panel = activePanel();
+      if (!panel) return;
+      const expanded = panel.classList.toggle("is-expanded");
+      updateShowAll();
+      // Saat diringkas, kembali ke atas daftar supaya posisi baca tidak hilang.
+      if (!expanded) document.getElementById("pf-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    wide.addEventListener("change", updateShowAll);
+  }
 
   tabs.forEach((tab, i) => {
     tab.addEventListener("click", () => show(tab.dataset.tab));
@@ -162,11 +215,23 @@ function initTabs() {
       show(next.dataset.tab);
     });
   });
+  folders.forEach((f) => f.addEventListener("click", () => show(f.dataset.tab)));
 
-  // Angka di folder dihitung otomatis dari jumlah kartu di panelnya.
+  // Angka dihitung otomatis dari jumlah kartu di panelnya.
   document.querySelectorAll("[data-count]").forEach((el) => {
-    const panel = document.getElementById(`panel-${el.dataset.count}`);
-    if (panel) el.textContent = panel.querySelectorAll(".card").length;
+    el.textContent = countOf(el.dataset.count);
+  });
+
+  // Kertas di tiap folder berisi 3 judul pertama kategorinya.
+  folders.forEach((f) => {
+    const list = f.querySelector(".pf-list");
+    if (!list) return;
+    [...document.querySelectorAll(`#panel-${f.dataset.tab} .card h4`)].slice(0, 3).forEach((h) => {
+      const line = document.createElement("span");
+      line.className = "pf-line";
+      line.textContent = h.textContent;
+      list.appendChild(line);
+    });
   });
 
   show(tabs[0].dataset.tab);
@@ -207,33 +272,10 @@ function initModals() {
   });
 }
 
-/* ---------- Thumbnail sertifikat PDF (halaman pertama) ---------- */
-function renderPdfThumbnails() {
-  const canvases = document.querySelectorAll("canvas[data-pdf]");
-  if (!canvases.length || !window.pdfjsLib) return;
-
-  pdfjsLib.GlobalWorkerOptions.workerSrc =
-    "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
-
-  canvases.forEach(async (canvas) => {
-    try {
-      const pdf = await pdfjsLib.getDocument(canvas.dataset.pdf).promise;
-      const page = await pdf.getPage(1);
-      const viewport = page.getViewport({ scale: 1.5 });
-      canvas.width = viewport.width;
-      canvas.height = viewport.height;
-      await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
-    } catch (err) {
-      console.error(`Gagal memuat ${canvas.dataset.pdf}`, err);
-    }
-  });
-}
-
 initHeroWalls();
+initMarquee();
 initHeroPhoto();
 initNavSpy();
-initPortfolioZoom();
 initContactForm();
 initTabs();
 initModals();
-renderPdfThumbnails();
