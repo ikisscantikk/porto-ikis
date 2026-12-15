@@ -343,3 +343,94 @@ function initReveal() {
 
   document.documentElement.classList.add("reveal-ready");
 }
+
+// ===== Tombol Lihat Sertif & Detail pada setiap kartu sertifikat =====
+(() => {
+  const certModal = document.getElementById("modal-cert");
+  const certTitle = document.getElementById("modal-cert-title");
+  const certBody = document.getElementById("modal-cert-body");
+  const detailModal = document.getElementById("modal-detail");
+  const detailTag = document.getElementById("modal-detail-tag");
+  const detailTitle = document.getElementById("modal-detail-title");
+  const detailCaption = document.getElementById("modal-detail-caption");
+
+  document.querySelectorAll(".card").forEach((card) => {
+    const media = card.querySelector("img, canvas");
+    if (!media) return;
+
+    const title = card.querySelector("h4, h3")?.textContent || "Sertifikat";
+    const tag = card.querySelector(".badge, .card-tag, span")?.textContent || "";
+    const desc = card.querySelector("p")?.textContent || "";
+
+    const actions = document.createElement("div");
+    actions.className = "mt-4 flex flex-wrap gap-2";
+
+    const certBtn = document.createElement("button");
+    certBtn.type = "button";
+    certBtn.className = "btn btn-ghost btn-sm";
+    certBtn.textContent = "Lihat Sertif";
+    certBtn.addEventListener("click", async () => {
+      if (!certModal || !certTitle || !certBody) return;
+      certTitle.textContent = title;
+      certBody.innerHTML = "";
+      if (media.tagName === "IMG") {
+        const img = document.createElement("img");
+        img.src = media.getAttribute("src");
+        img.alt = title;
+        img.className = "w-full rounded-xl border border-slate-200";
+        certBody.appendChild(img);
+      } else if (media.dataset.pdf && window.pdfjsLib) {
+        const canvas = document.createElement("canvas");
+        canvas.className = "w-full rounded-xl border border-slate-200";
+        certBody.appendChild(canvas);
+        const pdf = await pdfjsLib.getDocument(media.dataset.pdf).promise;
+        const page = await pdf.getPage(1);
+        const viewport = page.getViewport({ scale: 1.8 });
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+      }
+      certModal.hidden = false;
+    });
+    actions.appendChild(certBtn);
+
+    const existingDetail = card.querySelector("[data-modal]");
+    if (existingDetail) {
+      existingDetail.classList.remove("mt-4");
+      actions.appendChild(existingDetail);
+    } else {
+      const detailBtn = document.createElement("button");
+      detailBtn.type = "button";
+      detailBtn.className = "btn btn-ghost btn-sm";
+      detailBtn.innerHTML = "Detail &rarr;";
+      detailBtn.addEventListener("click", () => {
+        if (!detailModal) return;
+        detailTag.textContent = tag;
+        detailTitle.textContent = title;
+        detailCaption.textContent = desc;
+        detailModal.hidden = false;
+      });
+      actions.appendChild(detailBtn);
+    }
+
+    card.appendChild(actions);
+  });
+
+  document.querySelectorAll("[data-modal-backdrop]").forEach((modal) => {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal || e.target.closest("[data-modal-close]")) {
+        modal.hidden = true;
+      }
+    });
+  });
+})();
+
+// ===== Alihkan tombol Detail ke halaman detail.html =====
+document.addEventListener("click", (e) => {
+  const trigger = e.target.closest("[data-modal]");
+  if (!trigger) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const id = trigger.dataset.modal.replace(/^modal-/, "");
+  window.location.href = "detail.html?id=" + encodeURIComponent(id);
+}, true);

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Portofolio | Balqis Salimah Humairoh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <main class="mx-auto max-w-[920px] px-6 py-12">
+    <a href="index.html#portfolio" class="btn btn-ghost btn-sm mb-8 inline-flex items-center gap-2">&larr; Kembali ke Portofolio</a>
+    <div id="detail-root" class="rounded-[28px] border border-slate-200 bg-white p-8 shadow-[0_20px_50px_rgba(15,23,42,0.08)] max-sm:p-5">
+      <p class="text-slate-500">Memuat detail...</p>
+    </div>
+  </main>
+
+  <script>
+    (async () => {
+      const id = new URLSearchParams(window.location.search).get("id");
+      const root = document.getElementById("detail-root");
+      if (!id) {
+        root.innerHTML = "<p>Detail tidak ditemukan. <a href='index.html#portfolio' class='text-blue-600 underline'>Kembali</a></p>";
+        return;
+      }
+      try {
+        const res = await fetch("index.html");
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const modal = doc.getElementById("modal-" + id);
+        if (!modal) {
+          root.innerHTML = "<p>Detail tidak ditemukan. <a href='index.html#portfolio' class='text-blue-600 underline'>Kembali</a></p>";
+          return;
+        }
+        const box = modal.querySelector("[role='dialog']");
+        box.querySelectorAll("[data-modal-close]").forEach((el) => el.remove());
+        root.innerHTML = box.innerHTML;
+        const title = root.querySelector("h3")?.textContent;
+        if (title) document.title = title + " | Balqis Salimah Humairoh";
+      } catch (e) {
+        root.innerHTML = "<p>Gagal memuat detail.</p>";
+      }
+    })();
+  </script>
+</body>
+</html>
