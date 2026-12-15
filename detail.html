@@ -8,11 +8,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
+    .detail-shell { max-width: 920px; margin: 0 auto; padding: 48px 24px 72px; }
+    .detail-back { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px; padding: 9px 18px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: background 0.2s; }
+    .detail-back:hover { background: #f1f5f9; }
+    .detail-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 28px; padding: 36px 32px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08); }
+    .detail-card .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 12px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .detail-card h3 { margin: 0 0 14px; font-size: 1.75rem; font-weight: 800; line-height: 1.25; }
+    .detail-card p { margin: 0 0 24px; color: #475569; font-size: 0.96rem; line-height: 1.75; }
+    .detail-card .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .detail-card figure { margin: 0; overflow: hidden; border-radius: 16px; border: 1px solid #e2e8f0; background: #fff; }
+    .detail-card figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .detail-card figure figcaption { padding: 10px 12px; text-align: center; font-size: 0.8rem; font-weight: 600; color: #475569; }
+    .detail-card iframe { width: 100%; height: 540px; border-radius: 16px; border: 1px solid #e2e8f0; }
+    @media (max-width: 640px) {
+      .detail-card { padding: 24px 18px; }
+      .detail-card .grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900">
-  <main class="mx-auto max-w-[920px] px-6 py-12">
-    <a href="index.html#portfolio" class="btn btn-ghost btn-sm mb-8 inline-flex items-center gap-2">&larr; Kembali ke Portofolio</a>
-    <div id="detail-root" class="rounded-[28px] border border-slate-200 bg-white p-8 shadow-[0_20px_50px_rgba(15,23,42,0.08)] max-sm:p-5">
+<body>
+  <main class="detail-shell">
+    <a href="index.html#portfolio" class="detail-back">&larr; Kembali ke Portofolio</a>
+    <div id="detail-root" class="detail-card">
       <p class="text-slate-500">Memuat detail...</p>
     </div>
   </main>
@@ -26,7 +45,7 @@
         return;
       }
       try {
-        const res = await fetch("index.html");
+        const res = await fetch("index.html", { cache: "no-store" });
         const html = await res.text();
         const doc = new DOMParser().parseFromString(html, "text/html");
         const modal = doc.getElementById("modal-" + id);

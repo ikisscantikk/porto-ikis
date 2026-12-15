@@ -845,3 +845,21 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Sejajarkan tombol di bagian bawah kartu & efek hover biru */
+.panel .card {
+  display: flex;
+  flex-direction: column;
+}
+.panel .card > div:last-child {
+  margin-top: auto !important;
+  padding-top: 16px;
+}
+.panel .card .btn-ghost {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.panel .card .btn-ghost:hover {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
